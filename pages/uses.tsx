@@ -151,33 +151,22 @@ const sections: SectionData[] = [
     title: "Browser extensions",
     items: [
       {
-        name: "uBlock Origin",
-        link: "https://ublockorigin.com/",
-        description: "Keeps the web quiet enough to think.",
-      },
-      {
         name: "1Password extension",
         link: "https://1password.com",
         description:
           "Password management is not a place where I want personality. I want boring reliability.",
       },
       {
-        name: "JSON Viewer",
-        link: "https://chromewebstore.google.com/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh",
+        name: "Claude",
+        link: "https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn",
         description:
-          "A small mercy when debugging APIs directly in the browser.",
+          "Handy for bringing Claude directly into whatever tab I am reading or working in.",
       },
       {
-        name: "OctoLinker",
-        link: "https://chromewebstore.google.com/detail/octolinker/jlmafbaeoofdegohdhinkhilhclaklkp",
+        name: "Dark Reader",
+        link: "https://darkreader.org/",
         description:
-          "Makes GitHub feel a little more like an editor when I am reading unfamiliar code.",
-      },
-      {
-        name: "Perplexity - AI Search",
-        link: "https://chromewebstore.google.com/detail/perplexity-ai-search/bnaffjbjpgiagpondjlnneblepbdchol",
-        description:
-          "Good for getting oriented quickly, especially when I want sources close at hand.",
+          "Softens bright sites late at night when they do not ship a dark mode of their own.",
       },
       {
         name: "React Developer Tools",
@@ -192,9 +181,14 @@ const sections: SectionData[] = [
           "A pile of tiny GitHub improvements that I miss immediately on a fresh browser.",
       },
       {
-        name: "SWR Devtools",
+        name: "SWR DevTools",
         link: "https://swr-devtools.vercel.app",
         description: "Useful when cache state starts hiding in the walls.",
+      },
+      {
+        name: "uBlock Origin Lite",
+        link: "https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh",
+        description: "Keeps the web quiet enough to think.",
       },
     ],
   },
