@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRightIcon } from "@radix-ui/react-icons";
 import Container from "../components/Container";
 import ExternalLink from "../components/ExternalLink";
 import ExternalLinkIcon from "../components/ExternalLinkIcon";
@@ -21,17 +23,14 @@ interface LatestItem {
   excerpt?: string;
 }
 
-const linkStyles =
-  "font-medium underline decoration-slate-500 underline-offset-[6px] text-slate-900 dark:text-white";
-
 const sectionHeadingStyles =
-  "text-lg font-bold text-slate-900 dark:text-slate-200";
+  "text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100";
 
 const focusStyles =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]";
 
 const linkedTitleStyles =
-  "items-center gap-1 text-lg font-bold text-blue-700 transition-colors group-hover:text-blue-600 dark:text-blue-300 dark:group-hover:text-blue-400";
+  "items-center gap-1.5 text-lg font-bold tracking-tight text-teal-800 transition-colors group-hover:text-teal-700 dark:text-teal-400 dark:group-hover:text-teal-300";
 
 const workItems: WorkItem[] = [
   {
@@ -76,7 +75,7 @@ const latestItems: LatestItem[] = [
   {
     kind: "Note",
     title: "Health software should feel calm",
-    href: "/notes",
+    href: "/notes#health-software-should-feel-calm",
     excerpt:
       "Clinical tools carry pressure from the room into the interface. The best work is often quiet.",
   },
@@ -115,13 +114,35 @@ export default function Home() {
   );
 }
 
+function useEldoretTime() {
+  const [time, setTime] = useState<string | null>(null);
+
+  useEffect(() => {
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Africa/Nairobi",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+
+    const update = () => setTime(formatter.format(new Date()));
+    update();
+    const interval = setInterval(update, 60_000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return time;
+}
+
 function Hero() {
+  const eldoretTime = useEldoretTime();
+
   return (
     <section className="site-fade-up w-full">
       <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
         <Image
           alt="Dennis Kigen"
-          className="h-[96px] w-[96px] rounded-full object-cover p-px shadow-lg"
+          className="h-[96px] w-[96px] rounded-full object-cover ring-1 ring-stone-900/10 shadow-md dark:ring-stone-100/15"
           src={avatar}
           height={128}
           width={128}
@@ -130,22 +151,36 @@ function Hero() {
           placeholder="blur"
         />
         <div className="min-w-0 flex-1 space-y-3">
-          <h1 className="text-2xl font-bold leading-tight text-slate-950 dark:text-slate-100 sm:text-4xl">
+          <h1 className="text-3xl font-bold leading-[1.14] tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl">
             I&apos;m Dennis Kigen, a frontend engineer building open-source
             health software at OpenMRS.
           </h1>
-          <p className="max-w-2xl text-base leading-7 text-slate-700 dark:text-slate-300">
+          <p className="max-w-2xl text-base leading-7 text-stone-600 dark:text-stone-400">
             I work on O3, the modern OpenMRS frontend used by implementers
-            worldwide, with a focus on frontend systems, documentation, and
+            worldwide — focusing on calm interfaces, documentation, and
             developer experience.
           </p>
         </div>
       </div>
 
-      <div className="mt-8 flex flex-col gap-1 text-sm font-medium text-slate-600 dark:text-slate-400 sm:flex-row sm:flex-wrap sm:gap-x-4 sm:gap-y-2">
-        <span>Based in Eldoret, Kenya</span>
+      <div className="mt-8 flex flex-col gap-1 text-sm text-stone-500 dark:text-stone-400 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-2">
+        <span>
+          Eldoret, Kenya
+          {eldoretTime && (
+            <span className="tabular-nums text-stone-400 dark:text-stone-500">
+              {" "}
+              · {eldoretTime} EAT
+            </span>
+          )}
+        </span>
+        <span aria-hidden="true" className="hidden text-stone-300 dark:text-stone-700 sm:inline">
+          ·
+        </span>
         <span>Open-source contributor</span>
-        <span>Frontend systems, OpenMRS, documentation, DX</span>
+        <span aria-hidden="true" className="hidden text-stone-300 dark:text-stone-700 sm:inline">
+          ·
+        </span>
+        <span>Frontend systems &amp; DX</span>
       </div>
     </section>
   );
@@ -153,22 +188,23 @@ function Hero() {
 
 function Currently() {
   return (
-    <section className="mt-14 w-full">
+    <section className="mt-16 w-full">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 className={sectionHeadingStyles}>Currently</h2>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-stone-400 dark:text-stone-500">
           Updated May 2026
         </p>
       </div>
-      <div className="mt-6 border border-gray-200 p-5 dark:border-slate-700">
+      <div className="mt-5 border-l-2 border-teal-700/35 pl-5 text-stone-700 dark:border-teal-400/35 dark:text-stone-300">
         <p>
           Most of my energy is going into O3 platform improvements,
-          product-facing features, and developer experience that helps
-          contributors move with confidence.
+          product-facing clinical features, and tooling that helps contributors
+          ship with confidence.
         </p>
-        <p className="mt-4">
-          I&apos;m especially interested in thoughtful frontend systems, health
-          software, documentation, and open-source collaboration.
+        <p className="mt-3 text-stone-600 dark:text-stone-400">
+          Outside the day-to-day, I care about interfaces that stay quiet under
+          pressure, writing docs that respect a newcomer&apos;s time, and
+          keeping open-source collaboration sustainable.
         </p>
       </div>
     </section>
@@ -177,27 +213,20 @@ function Currently() {
 
 function WorkLink({ work }: { work: WorkItem }) {
   const content = (
-    <article className="site-motion-lift group border border-gray-200 p-5 hover:border-gray-300 hover:bg-gray-50 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800/70">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+    <article className="site-motion-lift group rounded-lg border border-stone-200/90 bg-white/65 p-5 hover:border-stone-300 hover:bg-white dark:border-stone-800 dark:bg-stone-900/40 dark:hover:border-stone-700 dark:hover:bg-stone-900/80">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400">
         <span>{work.meta}</span>
+        <span className="font-normal normal-case tracking-normal text-stone-400 dark:text-stone-500">
+          {work.tags.join(" · ")}
+        </span>
       </div>
       <h3 className={`mt-3 flex ${linkedTitleStyles}`}>
         {work.title}
         {work.external && <ExternalLinkIcon />}
       </h3>
-      <p className="mt-3 text-base leading-7 text-slate-700 dark:text-slate-300">
+      <p className="mt-2.5 text-base leading-7 text-stone-600 dark:text-stone-400">
         {work.description}
       </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {work.tags.map((tag) => (
-          <span
-            key={tag}
-            className="border border-gray-200 px-2 py-1 text-xs font-medium text-slate-600 dark:border-slate-700 dark:text-slate-400"
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
     </article>
   );
 
@@ -205,7 +234,7 @@ function WorkLink({ work }: { work: WorkItem }) {
     return (
       <ExternalLink
         href={work.url}
-        styles={`block !no-underline ${focusStyles}`}
+        styles={`block rounded-lg no-underline ${focusStyles}`}
       >
         {content}
       </ExternalLink>
@@ -213,7 +242,7 @@ function WorkLink({ work }: { work: WorkItem }) {
   }
 
   return (
-    <Link href={work.url} className={`block no-underline ${focusStyles}`}>
+    <Link href={work.url} className={`block rounded-lg no-underline ${focusStyles}`}>
       {content}
     </Link>
   );
@@ -221,9 +250,9 @@ function WorkLink({ work }: { work: WorkItem }) {
 
 function SelectedWork() {
   return (
-    <section className="mt-14 w-full">
+    <section className="mt-16 w-full">
       <h2 className={sectionHeadingStyles}>Selected work</h2>
-      <p className="mt-6">
+      <p className="mt-3 text-base text-stone-600 dark:text-stone-400">
         A few things I have helped build across clinical software,
         documentation, and developer tooling.
       </p>
@@ -238,25 +267,28 @@ function SelectedWork() {
 
 function Latest() {
   return (
-    <nav aria-label="Latest" className="mt-14 w-full">
-      <h2 className={sectionHeadingStyles}>Latest</h2>
-      <div className="mt-6 divide-y divide-gray-200 border-y border-gray-200 dark:divide-slate-700 dark:border-slate-700">
+    <nav aria-label="Latest" className="mt-16 w-full">
+      <h2 className={sectionHeadingStyles}>Around the site</h2>
+      <div className="mt-5 divide-y divide-stone-200 border-y border-stone-200 dark:divide-stone-800 dark:border-stone-800">
         {latestItems.map((item) => (
           <Link
             key={`${item.kind}-${item.title}`}
             href={item.href}
-            className={`site-motion-lift group grid gap-2 py-4 no-underline hover:bg-gray-50 dark:hover:bg-slate-800/70 sm:grid-cols-[6rem_1fr] sm:gap-4 sm:px-4 ${focusStyles}`}
+            className={`site-motion-lift group grid gap-1.5 py-4 no-underline hover:bg-stone-100/70 dark:hover:bg-stone-900/60 sm:-mx-3 sm:grid-cols-[6rem_1fr] sm:gap-4 sm:rounded-md sm:px-3 ${focusStyles}`}
           >
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 sm:pt-1">
+            <span className="text-xs font-medium uppercase tracking-[0.15em] text-stone-400 dark:text-stone-500 sm:pt-1.5">
               {item.kind}
             </span>
             <span>
               <span className={`inline-flex ${linkedTitleStyles}`}>
                 {item.title}
-                <ExternalLinkIcon />
+                <ArrowRightIcon
+                  className="h-4 w-4 opacity-55 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                  aria-hidden="true"
+                />
               </span>
               {item.excerpt && (
-                <span className="mt-1 block text-sm leading-6 text-slate-600 dark:text-slate-400">
+                <span className="mt-1 block text-sm leading-6 text-stone-600 dark:text-stone-400">
                   {item.excerpt}
                 </span>
               )}
@@ -264,38 +296,19 @@ function Latest() {
           </Link>
         ))}
       </div>
-      <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
-        Archive:{" "}
-        <Link className={linkStyles} href="/notes">
-          notes
-        </Link>
-        ,{" "}
-        <Link className={linkStyles} href="/bookmarks">
-          bookmarks
-        </Link>
-        ,{" "}
-        <Link className={linkStyles} href="/reading">
-          reading
-        </Link>
-        ,{" "}
-        <Link className={linkStyles} href="/uses">
-          uses
-        </Link>
-        .
-      </p>
     </nav>
   );
 }
 
 function Connect() {
   return (
-    <section className="mt-16 w-full border-t border-gray-200 pt-10 dark:border-slate-700">
+    <section className="mt-16 w-full">
       <h2 className={sectionHeadingStyles}>Connect</h2>
-      <p className="mt-8 max-w-xl text-3xl font-bold leading-tight tracking-tight text-slate-950 dark:text-slate-100">
+      <p className="mt-6 max-w-xl text-2xl font-bold leading-snug tracking-tight text-stone-950 dark:text-stone-100 sm:text-3xl">
         If you&apos;re in Eldoret, let&apos;s go for a walk, coffee, or a casual
         five-a-side.
       </p>
-      <p className="mt-6">
+      <p className="mt-5 text-stone-700 dark:text-stone-300">
         Email is best for frontend systems, health software, docs work, or
         open-source collaboration:{" "}
         <ExternalLink href="mailto:kigen.work@gmail.com">

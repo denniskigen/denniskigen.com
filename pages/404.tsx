@@ -4,29 +4,38 @@ import Container from "../components/Container";
 
 export default function NotFound() {
   return (
-    <Container title="404 – Dennis Kigen" description="Page not found.">
+    <Container
+      title="404 – Dennis Kigen"
+      description="Page not found."
+      noIndex
+    >
       <div className="flex flex-col justify-center items-start mx-auto">
-        <h1 className="my-1 text-2xl font-bold">404</h1>
-        <h2 className="my-1 text-lg font-medium">Whoa there, Cowboy!</h2>
-        <div className="my-8">
+        <h1 className="my-1 text-3xl font-bold tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl">
+          404
+        </h1>
+        <h2 className="my-1 text-lg font-medium text-stone-600 dark:text-stone-400">
+          Whoa there, Cowboy!
+        </h2>
+        <div className="my-8 w-full max-w-[400px] overflow-hidden rounded-lg border border-stone-200 dark:border-stone-800">
           <Image
             src="/dance-off-cowboy.webp"
             alt="dancing cowboy"
             width={400}
             height={378}
-            sizes="400px"
+            className="h-auto w-full"
+            sizes="(max-width: 448px) 100vw, 400px"
             priority={false}
             unoptimized
             placeholder="blur"
             blurDataURL="data:image/webp;base64,UklGRnoAAABXRUJQVlA4WAoAAAAQAAAADwAABwAAQUxQSAwAAAARBxAR/Q9ERP8DAABWUDggGAAAABQBAJ0BKhAACAAFAFwlOF0AAP4AAA=="
           />
         </div>
-        <p>
+        <p className="text-stone-700 dark:text-stone-300">
           You seem to have lost your way. How{"'"}s about you click that darned
-          big ol{"'"} button below and skeddadle on home.
+          big ol{"'"} button below and skedaddle on home.
         </p>
         <Link
-          className="inline-flex items-center px-4 py-2 mt-6 text-sm font-medium rounded-md border border-slate-300 text-slate-900 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="mt-6 inline-flex items-center rounded-lg border border-stone-300 bg-white/70 px-4 py-2 text-sm font-medium text-stone-900 transition-colors hover:border-stone-400 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:border-stone-700 dark:bg-stone-900/50 dark:text-stone-100 dark:hover:border-stone-600 dark:hover:bg-stone-900 dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]"
           href="/"
         >
           Back to home

@@ -17,7 +17,7 @@ function MyApp({ Component, pageProps }: AppProps) {
   useScrollRestoration();
 
   return (
-    <div lang="en" className={cn("font-sans", GeistSans.className, bricolage.variable)}>
+    <div className={cn("font-sans", GeistSans.className, bricolage.variable)}>
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
         <Component {...pageProps} />
       </ThemeProvider>

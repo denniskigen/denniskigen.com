@@ -3,21 +3,29 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
+  html {
+    background-color: #faf9f6;
+  }
+
+  html.dark {
+    background-color: #121210;
+  }
+
   h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
-    font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   }
 
   button[data-state="dark"] {
-    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.6);
+    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.45);
   }
 
   button[data-state="light"] {
-    box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.4);
+    box-shadow: 0 0 0 1px rgba(168, 162, 158, 0.45);
   }
 }
 
