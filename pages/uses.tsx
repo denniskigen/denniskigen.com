@@ -29,7 +29,7 @@ const dailyDrivers: DailyDriver[] = [
   },
   {
     label: "Editor & Terminal",
-    title: "Cursor & Warp",
+    title: "Cursor & Ghostty",
     detail: "Cursor Dark theme, JetBrains Mono, and Raycast nearby.",
     href: "#editor",
   },
@@ -105,7 +105,7 @@ const sections: SectionData[] = [
           "Still shows up in a lot of the codebases I care about and know well.",
       },
       {
-        name: "TailwindCSS",
+        name: "Tailwind CSS",
         link: "https://tailwindcss.com",
         description:
           "Fast enough for sketching, precise enough for production, and easy to read once the patterns settle.",
@@ -129,7 +129,6 @@ const sections: SectionData[] = [
       },
       {
         name: "Cursor Dark theme",
-        link: "https://docs.cursor.com/en/configuration/themes",
         description:
           "Low-contrast enough for long sessions without making the code feel muddy.",
       },
@@ -180,12 +179,6 @@ const sections: SectionData[] = [
           "Still one of the fastest ways to understand what a React tree is really doing.",
       },
       {
-        name: "React Scan",
-        link: "https://react-scan.million.dev",
-        description:
-          "Helpful when performance feels off and I want a visual clue before digging deeper.",
-      },
-      {
         name: "Refined GitHub",
         link: "https://chromewebstore.google.com/detail/refined-github/hlepfoohegkhhmjieoechaddaejaokhf",
         description:
@@ -208,13 +201,7 @@ const sections: SectionData[] = [
           "The grown-up drawer for secrets, license keys, and all the things I do not want in my head.",
       },
       {
-        name: "Comet",
-        link: "https://perplexity.ai/comet",
-        description:
-          "My default browser at the moment, mostly because search and browsing feel closer together.",
-      },
-      {
-        name: "Claude Sonnet 4",
+        name: "Claude",
         link: "https://claude.ai",
         description:
           "The model I reach for when I want a careful second mind on writing, code, or messy thinking.",
@@ -226,10 +213,22 @@ const sections: SectionData[] = [
           "Most useful when I want an agent to hold a codebase in view and work through a change with me.",
       },
       {
+        name: "Dia",
+        link: "https://www.diabrowser.com/",
+        description:
+          "My default browser right now — fast, quiet, and built around how I actually research and read.",
+      },
+      {
         name: "Figma",
         link: "https://figma.com",
         description:
           "Where I go to inspect intent, test layout ideas, and argue gently with spacing.",
+      },
+      {
+        name: "Ghostty",
+        link: "https://ghostty.org/",
+        description:
+          "Fast, native, and stays out of the way. Everything I want from a terminal.",
       },
       {
         name: "Kap",
@@ -274,12 +273,6 @@ const sections: SectionData[] = [
           "My default database client when I need to inspect data without making it a ceremony.",
       },
       {
-        name: "Warp",
-        link: "https://www.warp.dev/",
-        description:
-          "A terminal that feels tuned for command history, sharing, and long-running work.",
-      },
-      {
         name: "Zeplin",
         link: "https://zeplin.io",
         description:
@@ -310,7 +303,7 @@ const sections: SectionData[] = [
         name: '14" MacBook Pro (2024)',
         link: "https://www.apple.com/macbook-pro/",
         description:
-          "14 Core M4 Max / 14 Core GPU / 36 GB RAM / 1 TB SSD. Small enough to carry, strong enough to disappear.",
+          "14 Core M4 Max / 20 Core GPU / 36 GB RAM / 1 TB SSD. Small enough to carry, strong enough to disappear.",
       },
       {
         name: "LG 27UL550-W and LG 27UN850-W",
@@ -337,8 +330,8 @@ const sections: SectionData[] = [
           "For calls, focus, and softening noisy rooms without making a production of it.",
       },
       {
-        name: "iPhone 15 Pro",
-        link: "https://www.apple.com/iphone-15-pro/",
+        name: "iPhone 17 Pro",
+        link: "https://www.apple.com/iphone/",
         description:
           "Mostly communication, photos, notes, and being reachable without being at the desk.",
       },
