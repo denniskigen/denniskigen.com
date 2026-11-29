@@ -62,14 +62,14 @@ export default function Notes() {
         <p className="mt-6 text-base text-slate-700 dark:text-slate-300">
           Longer writing can wait. For now, the useful trail is in{" "}
           <Link
-            className="font-medium underline decoration-slate-500 underline-offset-[6px] text-slate-900 dark:text-white"
+            className="font-medium underline decoration-slate-500 underline-offset-[6px] text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
             href="/reading"
           >
             reading
           </Link>{" "}
           and{" "}
           <Link
-            className="font-medium underline decoration-slate-500 underline-offset-[6px] text-slate-900 dark:text-white"
+            className="font-medium underline decoration-slate-500 underline-offset-[6px] text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
             href="/bookmarks"
           >
             bookmarks

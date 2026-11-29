@@ -26,18 +26,16 @@ const Section = ({ title, items }: SectionProps) => (
             className="font-medium"
             style={{
               fontFamily:
-                '"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif',
+                "var(--font-bricolage), ui-sans-serif, system-ui, sans-serif",
             }}
           >
             {item.link ? (
               <ExternalLink
                 href={item.link}
-                styles="!no-underline text-blue-700 dark:text-blue-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors group"
+                styles="inline-flex items-center gap-1 no-underline text-blue-700 dark:text-blue-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors group"
               >
-                <span className="flex gap-1 items-center">
-                  {item.name}
-                  <ExternalLinkIcon />
-                </span>
+                {item.name}
+                <ExternalLinkIcon />
               </ExternalLink>
             ) : (
               item.name
@@ -78,7 +76,7 @@ export default function Uses() {
       items: [
         {
           name: "React",
-          link: "https://beta.reactjs.org/",
+          link: "https://react.dev/",
           description:
             "Still the UI model I reach for when I want components, state, and product surface area to stay understandable.",
         },
@@ -338,7 +336,7 @@ export default function Uses() {
           link: "https://www.amazon.com/Logitech-Master-Advanced-Wireless-Mouse/dp/B07S395RWD",
         },
         {
-          name: "Apple Airpods Pro",
+          name: "Apple AirPods Pro",
           link: "https://www.apple.com/airpods-pro/",
           description:
             "For calls, focus, and softening noisy rooms without making a production of it.",
@@ -370,7 +368,7 @@ export default function Uses() {
       title="Dennis Kigen - Uses"
       description="Tools, services, and gear I use for focused work."
     >
-      <article className="flex flex-col justify-center items-start w-full text-balance">
+      <article className="flex flex-col justify-center items-start w-full">
         <h1 className="text-2xl font-bold">Uses</h1>
         <p className="mt-8">
           The tools and objects that currently earn a place in my day. I like

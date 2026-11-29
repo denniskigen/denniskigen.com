@@ -9,7 +9,7 @@
   h4,
   h5,
   h6 {
-    font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   }
 
   button[data-state="dark"] {

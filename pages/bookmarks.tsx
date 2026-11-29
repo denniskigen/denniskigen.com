@@ -78,7 +78,7 @@ const bookmarks: Bookmark[] = [
   },
   {
     title: "How to Do What You Love",
-    url: "http://www.paulgraham.com/love.html",
+    url: "https://www.paulgraham.com/love.html",
     category: "Career",
     note: "Still one of the better essays on work, ambition, and choosing what to take seriously.",
   },
@@ -102,7 +102,7 @@ const bookmarks: Bookmark[] = [
   },
   {
     title: "What Makes a Great Developer Experience",
-    url: "https://leerob.io/blog/developer-experience-examples",
+    url: "https://leerob.com/blog/developer-experience",
     category: "Software",
     note: "A nice articulation of developer experience as product work, not just docs or tooling.",
   },
@@ -130,11 +130,11 @@ const categories: Bookmark["category"][] = [
 
 const BookmarkLink = ({ bookmark }: { bookmark: Bookmark }) => {
   return (
-    <ExternalLink href={bookmark.url} styles="block !no-underline group">
-      <div className="site-motion-lift border-b border-gray-200 py-4 last:border-0 hover:bg-gray-50 dark:border-slate-700 dark:hover:bg-slate-800/70 sm:px-4">
-        <span className="flex items-center gap-1 font-semibold text-blue-700 transition-colors group-hover:text-blue-600 dark:text-blue-300 dark:group-hover:text-blue-400">
+    <ExternalLink href={bookmark.url} styles="block no-underline group">
+      <div className="site-motion-lift py-4 hover:bg-gray-50 dark:hover:bg-slate-800/70 sm:px-4">
+        <span className="font-semibold text-blue-700 transition-colors group-hover:text-blue-600 dark:text-blue-300 dark:group-hover:text-blue-400">
           {bookmark.title}
-          <ExternalLinkIcon />
+          <ExternalLinkIcon className="ml-1 inline-block h-4 w-4 align-[-0.15em] opacity-60 transition-opacity group-hover:opacity-100" />
         </span>
         <p className="mt-2 text-base leading-relaxed text-slate-700 dark:text-slate-300">
           {bookmark.note}
@@ -171,7 +171,7 @@ export default function Bookmarks() {
                 <h2 className="text-lg font-bold text-slate-900 dark:text-slate-200">
                   {category} ({categoryBookmarks.length})
                 </h2>
-                <div className="mt-4 w-full">
+                <div className="mt-4 w-full divide-y divide-gray-200 dark:divide-slate-700">
                   {categoryBookmarks.map((bookmark) => (
                     <BookmarkLink key={bookmark.title} bookmark={bookmark} />
                   ))}

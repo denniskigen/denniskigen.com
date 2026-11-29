@@ -22,7 +22,7 @@ interface LatestItem {
 }
 
 const linkStyles =
-  "font-medium underline decoration-slate-500 underline-offset-[6px] text-slate-900 dark:text-white";
+  "font-medium underline decoration-slate-500 underline-offset-[6px] text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900";
 
 const sectionHeadingStyles =
   "text-lg font-bold text-slate-900 dark:text-slate-200";
@@ -205,7 +205,7 @@ function WorkLink({ work }: { work: WorkItem }) {
     return (
       <ExternalLink
         href={work.url}
-        styles={`block !no-underline ${focusStyles}`}
+        styles={`block no-underline ${focusStyles}`}
       >
         {content}
       </ExternalLink>

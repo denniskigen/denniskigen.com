@@ -11,13 +11,13 @@ export default function Footer() {
   return (
     <>
       <div className="mt-24" />
-      <hr />
+      <hr className="border-gray-200 dark:border-slate-700" />
       <footer className="flex justify-between my-6">
         <span
           className="text-sm font-semibold tracking-widest uppercase text-slate-700 dark:text-slate-300"
           style={{
             fontFamily:
-              '"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif',
+              "var(--font-bricolage), ui-sans-serif, system-ui, sans-serif",
           }}
         >
           Dennis Kigen
