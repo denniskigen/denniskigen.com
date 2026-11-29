@@ -274,12 +274,6 @@ const sections: SectionData[] = [
           "My default database client when I need to inspect data without making it a ceremony.",
       },
       {
-        name: "Zeplin",
-        link: "https://zeplin.io",
-        description:
-          "Useful when a team still works through handoff specs and design assets.",
-      },
-      {
         name: "Zoom",
         link: "https://zoom.us",
         description:
