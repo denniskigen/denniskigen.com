@@ -202,6 +202,12 @@ const sections: SectionData[] = [
           "The grown-up drawer for secrets, license keys, and all the things I do not want in my head.",
       },
       {
+        name: "Apple Music",
+        link: "https://music.apple.com",
+        description:
+          "Lossless listening and full-album sessions when I want something calmer than an algorithm.",
+      },
+      {
         name: "Claude",
         link: "https://claude.ai",
         description:
