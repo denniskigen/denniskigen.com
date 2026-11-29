@@ -28,10 +28,10 @@ const dailyDrivers: DailyDriver[] = [
     href: "#hardware",
   },
   {
-    label: "Editor & Terminal",
-    title: "Cursor & Ghostty",
-    detail: "Cursor Dark theme, JetBrains Mono, and Raycast nearby.",
-    href: "#editor",
+    label: "Coding & Terminal",
+    title: "Claude, Codex, Antigravity & Ghostty",
+    detail: "Agentic coding tools paired with Ghostty and JetBrains Mono.",
+    href: "#coding",
   },
   {
     label: "Core Stack",
@@ -119,18 +119,25 @@ const sections: SectionData[] = [
     ],
   },
   {
-    title: "Editor",
+    title: "Coding",
     items: [
       {
-        name: "Cursor",
-        link: "https://www.cursor.com",
+        name: "Claude Code",
+        link: "https://claude.com/product/claude-code",
         description:
-          "My daily editor right now. Fast enough to stay out of the way, helpful enough to change how I work.",
+          "Most useful when I want an agent to hold a codebase in view and work through a change with me.",
       },
       {
-        name: "Cursor Dark theme",
+        name: "Codex",
+        link: "https://openai.com/codex/",
         description:
-          "Low-contrast enough for long sessions without making the code feel muddy.",
+          "Great for delegated tasks, second opinions, and working cleanly through focused engineering changes.",
+      },
+      {
+        name: "Antigravity",
+        link: "https://antigravity.google/",
+        description:
+          "Part of my daily agentic coding setup for exploring codebases, reviewing changes, and iterating quickly.",
       },
       {
         name: "JetBrains Mono font",
@@ -205,12 +212,6 @@ const sections: SectionData[] = [
         link: "https://claude.ai",
         description:
           "The model I reach for when I want a careful second mind on writing, code, or messy thinking.",
-      },
-      {
-        name: "Claude Code",
-        link: "https://claude.ai/code",
-        description:
-          "Most useful when I want an agent to hold a codebase in view and work through a change with me.",
       },
       {
         name: "Dia",
