@@ -309,15 +309,15 @@ const getBookInitials = (title: string) =>
 const BookCoverFallback = ({ book }: { book: Book }) => (
   <div
     aria-hidden="true"
-    className="flex h-full flex-col justify-between bg-slate-100 p-3 text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+    className="flex h-full flex-col justify-between bg-stone-100 p-3 text-stone-700 dark:bg-stone-800/80 dark:text-stone-200"
   >
-    <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-500 dark:text-stone-400">
       {book.category}
     </span>
-    <span className="text-2xl font-bold leading-none">
+    <span className="text-2xl font-bold leading-none tracking-tight">
       {getBookInitials(book.title)}
     </span>
-    <span className="h-1 w-8 bg-blue-700 dark:bg-blue-300" />
+    <span className="h-1 w-8 bg-teal-800 dark:bg-teal-400" />
   </div>
 );
 
@@ -334,10 +334,10 @@ const BookCard = ({ book }: { book: Book }) => {
 
   return (
     <ExternalLink href={book.url} styles="block no-underline">
-      <div className="site-motion-lift group py-5 hover:bg-gray-50 dark:hover:bg-slate-800/70 sm:px-4">
+      <div className="site-motion-lift group py-5 hover:bg-stone-100/70 dark:hover:bg-stone-900/60 sm:px-3">
         <div className="flex gap-5">
           <div className="flex-shrink-0">
-            <div className="relative h-28 w-20 overflow-hidden rounded border border-gray-200 bg-gray-100 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <div className="relative h-28 w-20 overflow-hidden rounded border border-stone-200 bg-stone-100 shadow-xs dark:border-stone-800 dark:bg-stone-900">
               {coverUrl && !imageError ? (
                 <Image
                   src={coverUrl}
@@ -360,24 +360,21 @@ const BookCard = ({ book }: { book: Book }) => {
           </div>
 
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
-              <h3 className="text-base font-semibold leading-tight text-slate-900 transition-colors group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-blue-300">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <h3 className="text-base font-semibold leading-snug text-stone-900 transition-colors group-hover:text-teal-800 dark:text-stone-100 dark:group-hover:text-teal-400">
                 {book.title}
+                <ExternalLinkIcon className="ml-1 inline-block h-3.5 w-3.5 align-[-0.1em] opacity-45 transition-opacity group-hover:opacity-100" />
               </h3>
-              <span className="rounded-full border border-gray-200 px-2 py-0.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:text-slate-400">
+              <span className="text-xs font-medium text-stone-400 dark:text-stone-500">
                 {book.category}
               </span>
             </div>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
               by {book.author}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+            <p className="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
               {book.note}
             </p>
-            <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 dark:text-blue-300">
-              View book
-              <ExternalLinkIcon className="h-3.5 w-3.5 opacity-70 transition-opacity group-hover:opacity-100" />
-            </span>
           </div>
         </div>
       </div>
@@ -393,15 +390,18 @@ const StatusSection = ({
   books: Book[];
 }) => (
   <section id={statusIds[status]} className="w-full scroll-mt-24">
-    <div className="border-b border-gray-200 pb-3 dark:border-slate-700">
-      <h2 className="text-lg font-bold text-slate-900 dark:text-slate-200">
-        {status} ({books.length})
+    <div className="border-b border-stone-200 pb-3 dark:border-stone-800">
+      <h2 className="text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100">
+        {status}{" "}
+        <span className="font-normal text-stone-400 dark:text-stone-500">
+          ({books.length})
+        </span>
       </h2>
-      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
         {statusDescriptions[status]}
       </p>
     </div>
-    <div className="w-full divide-y divide-gray-200 dark:divide-slate-700">
+    <div className="w-full divide-y divide-stone-200 dark:divide-stone-800">
       {books.map((book) => (
         <BookCard key={book.isbn || book.title} book={book} />
       ))}
@@ -421,10 +421,10 @@ export default function Reading() {
       description="Books I am reading, rereading, referencing, and keeping nearby."
     >
       <article className="flex w-full flex-col items-start justify-center">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-200">
+        <h1 className="text-3xl font-bold tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl">
           Reading
         </h1>
-        <p className="mt-8">
+        <p className="mt-5 text-stone-600 dark:text-stone-400">
           A living reading page rather than a trophy shelf. These are books I am
           reading, rereading, referencing, or keeping nearby because they shape
           how I think about software, work, health, money, and agency.
@@ -436,19 +436,19 @@ export default function Reading() {
               href={`#${statusIds[status]}`}
               key={status}
               aria-label={`Jump to ${status}`}
-              className="border border-gray-200 p-3 no-underline transition-colors hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800/70 dark:focus-visible:ring-offset-slate-900"
+              className="rounded-lg border border-stone-200/90 bg-white/65 p-3 no-underline transition-colors hover:border-stone-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:border-stone-800 dark:bg-stone-900/40 dark:hover:border-stone-700 dark:hover:bg-stone-900/80 dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]"
             >
-              <p className="font-semibold text-slate-900 dark:text-slate-200">
+              <p className="font-semibold tabular-nums text-stone-900 dark:text-stone-100">
                 {books.length}
               </p>
-              <p className="mt-1 text-slate-600 dark:text-slate-400">
+              <p className="mt-0.5 text-stone-500 dark:text-stone-400">
                 {status}
               </p>
             </a>
           ))}
         </div>
 
-        <div className="mt-10 w-full space-y-12">
+        <div className="mt-12 w-full space-y-12">
           {booksByStatus.map(({ status, books }) => (
             <StatusSection key={status} status={status} books={books} />
           ))}

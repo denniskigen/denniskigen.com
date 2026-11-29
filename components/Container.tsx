@@ -29,7 +29,7 @@ export default function Container({
   const { resolvedTheme } = useTheme();
   const canonicalPath = router.asPath.split(/[?#]/)[0] || "/";
   const canonicalUrl = `https://denniskigen.com${canonicalPath}`;
-  const themeColor = resolvedTheme === "dark" ? "#0f172a" : "#ffffff";
+  const themeColor = resolvedTheme === "dark" ? "#121210" : "#faf9f6";
   const meta = {
     title: title ?? "Dennis Kigen",
     description:
@@ -42,7 +42,7 @@ export default function Container({
   };
 
   return (
-    <div className="mx-auto min-h-screen antialiased bg-white dark:bg-slate-900">
+    <div className="mx-auto min-h-screen antialiased bg-[#faf9f6] text-stone-900 selection:bg-teal-100 selection:text-teal-950 dark:bg-[#121210] dark:text-stone-200 dark:selection:bg-teal-900/60 dark:selection:text-teal-100">
       <Head>
         <title>{meta.title}</title>
         <meta
@@ -76,7 +76,7 @@ export default function Container({
           href="/favicon-16x16.png"
         />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="msapplication-TileColor" content="#0f172a" />
+        <meta name="msapplication-TileColor" content="#121210" />
         <meta name="theme-color" content={themeColor} />
         <meta name="color-scheme" content="light dark" />
         <meta property="og:type" content={meta.type} />
@@ -93,7 +93,7 @@ export default function Container({
         )}
       </Head>
       <Navbar />
-      <main className="flex flex-col justify-center px-8 py-16 mx-auto max-w-3xl text-[17px] leading-7 xl:py-20 text-slate-900 dark:text-slate-200">
+      <main className="mx-auto flex max-w-3xl flex-col justify-center px-6 py-14 text-[17px] leading-7 text-stone-800 sm:px-8 sm:py-16 xl:py-20 dark:text-stone-300">
         {children}
         <Footer />
       </main>

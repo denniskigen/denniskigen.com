@@ -128,21 +128,37 @@ const categories: Bookmark["category"][] = [
   "Health",
 ];
 
+function formatDomain(url: string) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname === "web.archive.org") {
+      const archived = parsed.pathname.match(/https?:\/\/([^/]+)/);
+      if (archived?.[1]) {
+        return `${archived[1].replace(/^www\./, "")} (archived)`;
+      }
+    }
+    return parsed.hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
 const BookmarkLink = ({ bookmark }: { bookmark: Bookmark }) => {
   return (
     <ExternalLink href={bookmark.url} styles="block no-underline group">
-      <div className="site-motion-lift py-4 hover:bg-gray-50 dark:hover:bg-slate-800/70 sm:px-4">
-        <span className="font-semibold text-blue-700 transition-colors group-hover:text-blue-600 dark:text-blue-300 dark:group-hover:text-blue-400">
-          {bookmark.title}
-          <ExternalLinkIcon className="ml-1 inline-block h-4 w-4 align-[-0.15em] opacity-60 transition-opacity group-hover:opacity-100" />
-        </span>
-        <p className="mt-2 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div className="site-motion-lift py-4 hover:bg-stone-100/70 dark:hover:bg-stone-900/60 sm:px-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <span className="font-semibold text-teal-800 transition-colors group-hover:text-teal-700 dark:text-teal-400 dark:group-hover:text-teal-300">
+            {bookmark.title}
+            <ExternalLinkIcon className="ml-1 inline-block h-4 w-4 align-[-0.15em] opacity-55 transition-opacity group-hover:opacity-100" />
+          </span>
+          <span className="text-xs text-stone-400 dark:text-stone-500">
+            {formatDomain(bookmark.url)}
+          </span>
+        </div>
+        <p className="mt-1.5 text-base leading-relaxed text-stone-600 dark:text-stone-400">
           {bookmark.note}
         </p>
-        <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 dark:text-blue-300">
-          Open bookmark
-          <ExternalLinkIcon className="h-3.5 w-3.5 opacity-70 transition-opacity group-hover:opacity-100" />
-        </span>
       </div>
     </ExternalLink>
   );
@@ -154,13 +170,15 @@ export default function Bookmarks() {
       title="Dennis Kigen - Bookmarks"
       description="Links I keep around for software, work, health, and thinking."
     >
-      <article className="flex flex-col justify-center items-start w-full">
-        <h1 className="text-2xl font-bold">Bookmarks</h1>
-        <p className="mt-8">
+      <article className="flex w-full flex-col items-start justify-center">
+        <h1 className="text-3xl font-bold tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl">
+          Bookmarks
+        </h1>
+        <p className="mt-5 text-stone-600 dark:text-stone-400">
           Links I keep around because they changed how I think about software,
           work, health, or agency. More field guide than inbox.
         </p>
-        <div className="mt-8 mb-16 w-full space-y-10">
+        <div className="mt-10 mb-12 w-full space-y-12">
           {categories.map((category) => {
             const categoryBookmarks = bookmarks.filter(
               (bookmark) => bookmark.category === category,
@@ -168,10 +186,13 @@ export default function Bookmarks() {
 
             return (
               <section key={category} className="w-full">
-                <h2 className="text-lg font-bold text-slate-900 dark:text-slate-200">
-                  {category} ({categoryBookmarks.length})
+                <h2 className="text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100">
+                  {category}{" "}
+                  <span className="font-normal text-stone-400 dark:text-stone-500">
+                    ({categoryBookmarks.length})
+                  </span>
                 </h2>
-                <div className="mt-4 w-full divide-y divide-gray-200 dark:divide-slate-700">
+                <div className="mt-4 w-full divide-y divide-stone-200 border-t border-stone-200 dark:divide-stone-800 dark:border-stone-800">
                   {categoryBookmarks.map((bookmark) => (
                     <BookmarkLink key={bookmark.title} bookmark={bookmark} />
                   ))}

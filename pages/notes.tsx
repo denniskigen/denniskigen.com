@@ -32,44 +32,41 @@ export default function Notes() {
       description="Short notes on health software, developer experience, craft, and personal work."
     >
       <article className="flex w-full flex-col items-start justify-center">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-200">
+        <h1 className="text-3xl font-bold tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl">
           Notes
         </h1>
-        <p className="mt-8">
+        <p className="mt-5 text-stone-600 dark:text-stone-400">
           Short, unfinished-enough thoughts on software, craft, health systems,
           and making personal work feel like it came from a person.
         </p>
 
-        <div className="mt-10 w-full space-y-10">
+        <div className="mt-10 w-full divide-y divide-stone-200 border-t border-stone-200 dark:divide-stone-800 dark:border-stone-800">
           {notes.map((note) => (
-            <section
-              key={note.title}
-              className="border-b border-gray-200 pb-8 last:border-0 dark:border-slate-700"
-            >
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+            <section key={note.title} className="py-8">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-teal-800/80 dark:text-teal-400/80">
                 {note.label}
               </p>
-              <h2 className="mt-3 text-lg font-bold text-slate-900 dark:text-slate-100">
+              <h2 className="mt-2.5 text-xl font-bold tracking-tight text-stone-900 dark:text-stone-100">
                 {note.title}
               </h2>
-              <p className="mt-4 text-base leading-7 text-slate-700 dark:text-slate-300">
+              <p className="mt-3 text-base leading-7 text-stone-600 dark:text-stone-300">
                 {note.body}
               </p>
             </section>
           ))}
         </div>
 
-        <p className="mt-6 text-base text-slate-700 dark:text-slate-300">
+        <p className="mt-4 text-base text-stone-600 dark:text-stone-400">
           Longer writing can wait. For now, the useful trail is in{" "}
           <Link
-            className="font-medium underline decoration-slate-500 underline-offset-[6px] text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
+            className="font-medium underline decoration-stone-400 underline-offset-[6px] text-stone-900 transition-colors hover:decoration-teal-700 hover:text-teal-800 dark:decoration-stone-600 dark:text-stone-100 dark:hover:decoration-teal-400 dark:hover:text-teal-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]"
             href="/reading"
           >
             reading
           </Link>{" "}
           and{" "}
           <Link
-            className="font-medium underline decoration-slate-500 underline-offset-[6px] text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
+            className="font-medium underline decoration-stone-400 underline-offset-[6px] text-stone-900 transition-colors hover:decoration-teal-700 hover:text-teal-800 dark:decoration-stone-600 dark:text-stone-100 dark:hover:decoration-teal-400 dark:hover:text-teal-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]"
             href="/bookmarks"
           >
             bookmarks

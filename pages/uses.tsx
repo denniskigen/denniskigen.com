@@ -18,12 +18,14 @@ const getSectionId = (title: string) =>
 
 const Section = ({ title, items }: SectionProps) => (
   <section id={getSectionId(title)} className="scroll-mt-24">
-    <h2 className="text-lg font-bold">{title}</h2>
-    <div className="mt-8 space-y-4">
+    <h2 className="border-b border-stone-200 pb-3 text-lg font-bold tracking-tight text-stone-900 dark:border-stone-800 dark:text-stone-100">
+      {title}
+    </h2>
+    <div className="mt-6 space-y-5">
       {items.map((item) => (
         <div key={item.name}>
           <div
-            className="font-medium"
+            className="font-semibold text-stone-900 dark:text-stone-100"
             style={{
               fontFamily:
                 "var(--font-bricolage), ui-sans-serif, system-ui, sans-serif",
@@ -32,7 +34,7 @@ const Section = ({ title, items }: SectionProps) => (
             {item.link ? (
               <ExternalLink
                 href={item.link}
-                styles="inline-flex items-center gap-1 no-underline text-blue-700 dark:text-blue-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors group"
+                styles="inline-flex items-center gap-1 no-underline text-teal-800 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300 transition-colors group"
               >
                 {item.name}
                 <ExternalLinkIcon />
@@ -42,7 +44,7 @@ const Section = ({ title, items }: SectionProps) => (
             )}
           </div>
           {item.description && (
-            <div className="mt-1 text-base leading-relaxed">
+            <div className="mt-1 text-base leading-relaxed text-stone-600 dark:text-stone-400">
               {item.description}
             </div>
           )}
@@ -368,9 +370,11 @@ export default function Uses() {
       title="Dennis Kigen - Uses"
       description="Tools, services, and gear I use for focused work."
     >
-      <article className="flex flex-col justify-center items-start w-full">
-        <h1 className="text-2xl font-bold">Uses</h1>
-        <p className="mt-8">
+      <article className="flex w-full flex-col items-start justify-center">
+        <h1 className="text-3xl font-bold tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl">
+          Uses
+        </h1>
+        <p className="mt-5 text-stone-600 dark:text-stone-400">
           The tools and objects that currently earn a place in my day. I like
           things that reduce friction, make careful work easier, and quietly get
           out of the way.
@@ -384,13 +388,13 @@ export default function Uses() {
             <a
               key={section.title}
               href={`#${getSectionId(section.title)}`}
-              className="border border-gray-200 px-3 py-2 font-medium no-underline transition-colors text-slate-700 hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800/70 dark:focus-visible:ring-offset-slate-900"
+              className="rounded-lg border border-stone-200/90 bg-white/65 px-3 py-2 font-medium no-underline text-stone-700 transition-colors hover:border-stone-300 hover:bg-white hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:border-stone-800 dark:bg-stone-900/40 dark:text-stone-300 dark:hover:border-stone-700 dark:hover:bg-stone-900/80 dark:hover:text-teal-400 dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]"
             >
               {section.title}
             </a>
           ))}
         </nav>
-        <div className="mt-8 space-y-10">
+        <div className="mt-12 w-full space-y-12">
           {sections.map((section) => (
             <Section
               key={section.title}

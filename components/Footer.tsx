@@ -11,10 +11,10 @@ export default function Footer() {
   return (
     <>
       <div className="mt-24" />
-      <hr className="border-gray-200 dark:border-slate-700" />
-      <footer className="flex justify-between my-6">
+      <hr className="border-stone-200 dark:border-stone-800" />
+      <footer className="my-6 flex flex-wrap items-center justify-between gap-4">
         <span
-          className="text-sm font-semibold tracking-widest uppercase text-slate-700 dark:text-slate-300"
+          className="text-sm font-semibold tracking-widest uppercase text-stone-600 dark:text-stone-400"
           style={{
             fontFamily:
               "var(--font-bricolage), ui-sans-serif, system-ui, sans-serif",
@@ -22,40 +22,50 @@ export default function Footer() {
         >
           Dennis Kigen
         </span>
-        <div className="flex gap-4 items-center">
-          <ExternalLink href="https://github.com/denniskigen/denniskigen.com">
-            <span className="flex items-center gap-1 text-xs font-medium underline underline-offset-[6px] decoration-slate-500 text-slate-700 dark:text-slate-300">
+        <div className="flex items-center gap-4 text-stone-600 dark:text-stone-400">
+          <ExternalLink
+            href="https://github.com/denniskigen/denniskigen.com"
+            styles="text-stone-600 dark:text-stone-400"
+          >
+            <span className="flex items-center gap-1 text-xs font-medium">
               Source
-              <ExternalLinkIcon className="w-3.5 h-3.5 opacity-70" />
+              <ExternalLinkIcon className="h-3.5 w-3.5 opacity-70" />
             </span>
           </ExternalLink>
-          <ExternalLink href="mailto:kigen.work@gmail.com" ariaLabel="Email">
+          <ExternalLink
+            href="mailto:kigen.work@gmail.com"
+            ariaLabel="Email"
+            styles="no-underline text-stone-600 dark:text-stone-400"
+          >
             <span aria-hidden="true">
-              <EnvelopeClosedIcon width={20} height={20} />
+              <EnvelopeClosedIcon width={19} height={19} />
             </span>
           </ExternalLink>
           <ExternalLink
             href="https://github.com/denniskigen"
             ariaLabel="GitHub"
+            styles="no-underline text-stone-600 dark:text-stone-400"
           >
             <span aria-hidden="true">
-              <GitHubLogoIcon width={20} height={20} />
+              <GitHubLogoIcon width={19} height={19} />
             </span>
           </ExternalLink>
           <ExternalLink
             href="https://linkedin.com/in/denniskigen"
             ariaLabel="LinkedIn"
+            styles="no-underline text-stone-600 dark:text-stone-400"
           >
             <span aria-hidden="true">
-              <LinkedInLogoIcon width={20} height={20} />
+              <LinkedInLogoIcon width={19} height={19} />
             </span>
           </ExternalLink>
           <ExternalLink
             href="https://x.com/dennisforthewin"
             ariaLabel="X (formerly known as Twitter)"
+            styles="no-underline text-stone-600 dark:text-stone-400"
           >
             <span aria-hidden="true">
-              <TwitterLogoIcon width={20} height={20} />
+              <TwitterLogoIcon width={19} height={19} />
             </span>
           </ExternalLink>
         </div>
