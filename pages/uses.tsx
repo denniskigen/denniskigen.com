@@ -268,6 +268,12 @@ const sections: SectionData[] = [
           "My default database client when I need to inspect data without making it a ceremony.",
       },
       {
+        name: "Wispr Flow",
+        link: "https://wisprflow.ai/",
+        description:
+          "Voice dictation that actually keeps up with how I think, especially for prompts, messages, and rough drafts.",
+      },
+      {
         name: "Zoom",
         link: "https://zoom.us",
         description:
