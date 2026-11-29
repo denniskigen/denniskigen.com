@@ -31,14 +31,14 @@ const bookmarks: Bookmark[] = [
     note: "A good nudge to leave visible progress behind, even in fuzzy weeks.",
   },
   {
-    title: "Don't follow Your Passion, Follow Your Effort",
+    title: "Don't Follow Your Passion, Follow Your Effort",
     url: "https://blogmaverick.com/2012/03/18/dont-follow-your-passion-follow-your-effort/",
     category: "Career",
     note: "A better way to think about passion: watch where effort naturally compounds.",
   },
   {
     title: "Embrace Asynchronous Communication For Remote Work",
-    url: "https://about.gitlab.com/company/culture/all-remote/asynchronous/",
+    url: "https://handbook.gitlab.com/handbook/company/culture/all-remote/",
     category: "Work",
     note: "Remote work makes more sense when writing, context, and trust are treated as infrastructure.",
   },
@@ -104,7 +104,7 @@ const bookmarks: Bookmark[] = [
   },
   {
     title: "What Makes a Great Developer Experience",
-    url: "https://leerob.com/blog/developer-experience",
+    url: "https://leerob.com/dx",
     category: "Software",
     note: "A nice articulation of developer experience as product work, not just docs or tooling.",
   },
