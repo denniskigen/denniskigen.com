@@ -5,6 +5,7 @@ import { ArrowRightIcon, CheckIcon, CopyIcon } from "@radix-ui/react-icons";
 import Container from "../components/Container";
 import ExternalLink from "../components/ExternalLink";
 import ExternalLinkIcon from "../components/ExternalLinkIcon";
+import booksData from "../data/books.json";
 import avatar from "../public/dennis-avatar.webp";
 
 interface WorkItem {
@@ -188,15 +189,20 @@ function Hero() {
   );
 }
 
+const readingNowTitles = booksData
+  .filter((book) => book.status === "Reading now")
+  .map((book) => book.title.split(":")[0]);
+
+function formatList(items: string[]) {
+  if (items.length <= 1) return items[0] ?? "";
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")}, and ${items.at(-1)}`;
+}
+
 function Currently() {
   return (
     <section className="mt-16 w-full">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className={sectionHeadingStyles}>Currently</h2>
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-stone-400 dark:text-stone-500">
-          Updated May 2026
-        </p>
-      </div>
+      <h2 className={sectionHeadingStyles}>Currently</h2>
       <div className="mt-5 border-l-2 border-teal-700/35 pl-5 text-stone-700 dark:border-teal-400/35 dark:text-stone-300">
         <p>
           Most of my energy is going into O3 platform improvements,
@@ -208,6 +214,17 @@ function Currently() {
           pressure, writing docs that respect a newcomer&apos;s time, and
           keeping open-source collaboration sustainable.
         </p>
+        {readingNowTitles.length > 0 && (
+          <p className="mt-3 text-sm text-stone-500 dark:text-stone-400">
+            <Link
+              href="/reading"
+              className={`rounded-sm font-medium text-teal-800 transition-colors hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300 ${focusStyles}`}
+            >
+              Currently reading
+            </Link>
+            : {formatList(readingNowTitles)}.
+          </p>
+        )}
       </div>
     </section>
   );
