@@ -99,10 +99,10 @@ const sections: SectionData[] = [
           "One less thing for humans to negotiate in code review.",
       },
       {
-        name: "Jest",
-        link: "https://jestjs.io",
+        name: "Vitest",
+        link: "https://vitest.dev",
         description:
-          "Still shows up in a lot of the codebases I care about and know well.",
+          "Fast feedback loops for unit and component tests without the usual config drag.",
       },
       {
         name: "Tailwind CSS",
