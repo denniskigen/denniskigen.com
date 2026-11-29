@@ -84,3 +84,140 @@
     }
   }
 }
+
+.note-prose {
+  color: #57534e;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.dark .note-prose {
+  color: #d6d3d1;
+}
+
+.note-prose > * + * {
+  margin-top: 1.15em;
+}
+
+.note-prose h2,
+.note-prose h3 {
+  color: #1c1917;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 2em;
+}
+
+.dark .note-prose h2,
+.dark .note-prose h3 {
+  color: #f5f5f4;
+}
+
+.note-prose h2 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.note-prose h3 {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.note-prose a {
+  color: #115e59;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(17, 94, 89, 0.35);
+  text-underline-offset: 4px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.note-prose a:hover {
+  color: #0f766e;
+  text-decoration-color: currentColor;
+}
+
+.dark .note-prose a {
+  color: #2dd4bf;
+  text-decoration-color: rgba(45, 212, 191, 0.35);
+}
+
+.dark .note-prose a:hover {
+  color: #5eead4;
+}
+
+.note-prose strong {
+  color: #1c1917;
+  font-weight: 600;
+}
+
+.dark .note-prose strong {
+  color: #f5f5f4;
+}
+
+.note-prose ul,
+.note-prose ol {
+  padding-left: 1.35rem;
+}
+
+.note-prose ul {
+  list-style-type: disc;
+}
+
+.note-prose ol {
+  list-style-type: decimal;
+}
+
+.note-prose li + li {
+  margin-top: 0.4em;
+}
+
+.note-prose blockquote {
+  border-left: 2px solid rgba(17, 94, 89, 0.35);
+  padding-left: 1rem;
+  color: #57534e;
+  font-style: italic;
+}
+
+.dark .note-prose blockquote {
+  border-left-color: rgba(45, 212, 191, 0.35);
+  color: #a8a29e;
+}
+
+.note-prose :not(pre) > code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875em;
+  background-color: #f5f3ee;
+  border: 1px solid #e7e5e4;
+  border-radius: 0.3rem;
+  padding: 0.1rem 0.35rem;
+  color: #1c1917;
+}
+
+.dark .note-prose :not(pre) > code {
+  background-color: #1c1b18;
+  border-color: #292524;
+  color: #e7e5e4;
+}
+
+.note-prose pre.shiki {
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  border: 1px solid #e7e5e4;
+  background-color: #f6f4ef;
+  padding: 1rem 1.15rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.dark .note-prose pre.shiki {
+  border-color: #292524;
+  background-color: #181715;
+}
+
+.note-prose .shiki span {
+  color: var(--shiki-light);
+}
+
+.dark .note-prose .shiki span {
+  color: var(--shiki-dark);
+}

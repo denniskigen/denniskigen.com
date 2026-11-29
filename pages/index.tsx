@@ -1,3 +1,4 @@
+import type { GetStaticProps } from "next";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,6 +7,7 @@ import Container from "../components/Container";
 import ExternalLink from "../components/ExternalLink";
 import ExternalLinkIcon from "../components/ExternalLinkIcon";
 import booksData from "../data/books.json";
+import { getAllNoteMeta, type NoteMeta } from "../lib/notes";
 import avatar from "../public/dennis-avatar.webp";
 
 interface WorkItem {
@@ -74,14 +76,7 @@ const workItems: WorkItem[] = [
   },
 ];
 
-const latestItems: LatestItem[] = [
-  {
-    kind: "Note",
-    title: "Health software should feel calm",
-    href: "/notes#health-software-should-feel-calm",
-    excerpt:
-      "Clinical tools carry pressure from the room into the interface. The best work is often quiet.",
-  },
+const staticLatestItems: LatestItem[] = [
   {
     kind: "Bookmark",
     title: "Quality Software",
@@ -103,14 +98,25 @@ const latestItems: LatestItem[] = [
   },
 ];
 
-export default function Home() {
+interface HomeProps {
+  latestNote: NoteMeta | null;
+}
+
+export const getStaticProps: GetStaticProps<HomeProps> = async () => {
+  const [latestNote = null] = getAllNoteMeta();
+  return {
+    props: { latestNote },
+  };
+};
+
+export default function Home({ latestNote }: HomeProps) {
   return (
     <Container description="Helping build O3, the modern OpenMRS frontend used by implementers around the world. Notes on frontend craft, documentation, and developer experience.">
       <div className="flex grow flex-col items-start justify-center">
         <Hero />
         <Currently />
         <SelectedWork />
-        <Latest />
+        <Latest latestNote={latestNote} />
         <Connect />
       </div>
     </Container>
@@ -336,12 +342,28 @@ function SelectedWork() {
   );
 }
 
-function Latest() {
+function Latest({ latestNote }: { latestNote: NoteMeta | null }) {
+  const items: LatestItem[] = [
+    ...(latestNote
+      ? [
+          {
+            kind: "Note",
+            title: latestNote.title,
+            href: latestNote.isLong
+              ? `/notes/${latestNote.slug}`
+              : `/notes#${latestNote.slug}`,
+            excerpt: latestNote.summary,
+          },
+        ]
+      : []),
+    ...staticLatestItems,
+  ];
+
   return (
     <nav aria-label="Latest" className="mt-16 w-full">
       <h2 className={sectionHeadingStyles}>Around the site</h2>
       <div className="mt-5 divide-y divide-stone-200 border-y border-stone-200 dark:divide-stone-800 dark:border-stone-800">
-        {latestItems.map((item) => (
+        {items.map((item) => (
           <Link
             key={`${item.kind}-${item.title}`}
             href={item.href}

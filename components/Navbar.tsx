@@ -54,7 +54,8 @@ export default function Navbar() {
         <div className="flex items-center gap-3 sm:gap-5">
           <nav aria-label="Primary" className="flex items-center gap-3 sm:gap-5">
             {navItems.map((item) => {
-              const isCurrent = pathname === item.href;
+              const isCurrent =
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
