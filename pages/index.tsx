@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@radix-ui/react-icons";
+import { ArrowRightIcon, CheckIcon, CopyIcon } from "@radix-ui/react-icons";
 import Container from "../components/Container";
 import ExternalLink from "../components/ExternalLink";
 import ExternalLinkIcon from "../components/ExternalLinkIcon";
@@ -13,6 +13,7 @@ interface WorkItem {
   meta: string;
   description: string;
   tags: string[];
+  command?: string;
   external?: boolean;
 }
 
@@ -58,6 +59,7 @@ const workItems: WorkItem[] = [
     description:
       "A CLI for scaffolding OpenMRS 3 frontend modules with the boring-but-important setup handled.",
     tags: ["Node", "TypeScript", "CLI"],
+    command: "npm create @openmrs/o3-app@latest",
     external: true,
   },
   {
@@ -211,40 +213,92 @@ function Currently() {
   );
 }
 
+function CommandSnippet({ command }: { command: string }) {
+  const [copied, setCopied] = useState(false);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(command);
+      setCopied(true);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      timeoutRef.current = setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard API unavailable (e.g. non-secure context)
+    }
+  };
+
+  return (
+    <div className="relative z-10 mt-4 flex items-center justify-between gap-3 rounded-md border border-stone-200/90 bg-[#faf9f6] px-3 py-2 font-mono text-xs text-stone-700 dark:border-stone-800 dark:bg-[#121210] dark:text-stone-300">
+      <div className="flex min-w-0 items-center gap-2">
+        <span
+          aria-hidden="true"
+          className="select-none text-teal-800/75 dark:text-teal-400/75"
+        >
+          $
+        </span>
+        <code className="truncate">{command}</code>
+      </div>
+      <button
+        type="button"
+        onClick={handleCopy}
+        aria-label={copied ? "Copied command" : `Copy ${command}`}
+        className={`inline-flex shrink-0 cursor-pointer items-center gap-1 rounded px-2 py-1 font-sans text-[11px] font-medium transition-colors ${
+          copied
+            ? "text-teal-800 dark:text-teal-400"
+            : "text-stone-500 hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+        } ${focusStyles}`}
+      >
+        {copied ? (
+          <>
+            <CheckIcon width={13} height={13} aria-hidden="true" />
+            <span>Copied</span>
+          </>
+        ) : (
+          <>
+            <CopyIcon width={13} height={13} aria-hidden="true" />
+            <span>Copy</span>
+          </>
+        )}
+      </button>
+    </div>
+  );
+}
+
 function WorkLink({ work }: { work: WorkItem }) {
-  const content = (
-    <article className="site-motion-lift group rounded-lg border border-stone-200/90 bg-white/65 p-5 hover:border-stone-300 hover:bg-white dark:border-stone-800 dark:bg-stone-900/40 dark:hover:border-stone-700 dark:hover:bg-stone-900/80">
+  const titleLinkClasses = `inline-flex ${linkedTitleStyles} no-underline after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-teal-700/50 focus-visible:after:ring-offset-2 focus-visible:after:ring-offset-[#faf9f6] dark:focus-visible:after:ring-teal-400/50 dark:focus-visible:after:ring-offset-[#121210]`;
+
+  return (
+    <article className="site-motion-lift group relative rounded-lg border border-stone-200/90 bg-white/65 p-5 hover:border-stone-300 hover:bg-white dark:border-stone-800 dark:bg-stone-900/40 dark:hover:border-stone-700 dark:hover:bg-stone-900/80">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400">
         <span>{work.meta}</span>
         <span className="font-normal normal-case tracking-normal text-stone-400 dark:text-stone-500">
           {work.tags.join(" · ")}
         </span>
       </div>
-      <h3 className={`mt-3 flex ${linkedTitleStyles}`}>
-        {work.title}
-        {work.external && <ExternalLinkIcon />}
+      <h3 className="mt-3">
+        {work.external ? (
+          <ExternalLink href={work.url} styles={titleLinkClasses}>
+            {work.title}
+            <ExternalLinkIcon />
+          </ExternalLink>
+        ) : (
+          <Link href={work.url} className={titleLinkClasses}>
+            {work.title}
+          </Link>
+        )}
       </h3>
       <p className="mt-2.5 text-base leading-7 text-stone-600 dark:text-stone-400">
         {work.description}
       </p>
+      {work.command && <CommandSnippet command={work.command} />}
     </article>
-  );
-
-  if (work.external) {
-    return (
-      <ExternalLink
-        href={work.url}
-        styles={`block rounded-lg no-underline ${focusStyles}`}
-      >
-        {content}
-      </ExternalLink>
-    );
-  }
-
-  return (
-    <Link href={work.url} className={`block rounded-lg no-underline ${focusStyles}`}>
-      {content}
-    </Link>
   );
 }
 
