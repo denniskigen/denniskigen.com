@@ -70,6 +70,14 @@ const notes = fs.existsSync(NOTES_DIR)
       )
   : [];
 
+if (notes.length === 0) {
+  if (fs.existsSync(OUT_PATH)) {
+    fs.unlinkSync(OUT_PATH);
+  }
+  console.log("No published notes; skipped public/rss.xml");
+  process.exit(0);
+}
+
 const items = notes
   .map((note) => {
     const link = `${SITE_URL}/notes/${note.slug}`;

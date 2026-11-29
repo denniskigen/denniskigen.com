@@ -6,7 +6,6 @@ import { MoonIcon, SunIcon } from "@radix-ui/react-icons";
 import { cn } from "../lib/utils";
 
 const navItems = [
-  { label: "Notes", href: "/notes" },
   { label: "Reading", href: "/reading" },
   { label: "Bookmarks", href: "/bookmarks" },
   { label: "Uses", href: "/uses" },

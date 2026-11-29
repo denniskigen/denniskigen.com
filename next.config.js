@@ -4,8 +4,18 @@ module.exports = {
     return [
       {
         source: "/blog",
-        destination: "/notes",
-        permanent: true,
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/notes",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/notes/:path*",
+        destination: "/",
+        permanent: false,
       },
       {
         source: "/bookshelf",

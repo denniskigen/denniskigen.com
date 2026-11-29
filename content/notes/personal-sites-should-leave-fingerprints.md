@@ -2,6 +2,7 @@
 title: Personal sites should leave fingerprints
 topic: Portfolio
 date: 2026-05-01
+draft: true
 summary: A portfolio does not need to become a pitch deck. Show taste through choices.
 ---
 

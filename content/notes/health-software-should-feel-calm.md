@@ -2,6 +2,7 @@
 title: Health software should feel calm
 topic: Health software
 date: 2026-05-03
+draft: true
 summary: Clinical tools carry pressure from the room into the interface. The best work is often quiet.
 ---
 

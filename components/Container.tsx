@@ -76,12 +76,6 @@ export default function Container({
           href="/favicon-16x16.png"
         />
         <link rel="manifest" href="/site.webmanifest" />
-        <link
-          rel="alternate"
-          type="application/rss+xml"
-          title="Dennis Kigen — Notes"
-          href="/rss.xml"
-        />
         <meta name="msapplication-TileColor" content="#121210" />
         <meta name="theme-color" content={themeColor} />
         <meta name="color-scheme" content="light dark" />
