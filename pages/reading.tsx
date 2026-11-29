@@ -3,6 +3,7 @@ import Image from "next/image";
 import Container from "../components/Container";
 import ExternalLink from "../components/ExternalLink";
 import ExternalLinkIcon from "../components/ExternalLinkIcon";
+import { cn } from "../lib/utils";
 
 type BookCategory =
   | "Business"
@@ -321,7 +322,15 @@ const BookCoverFallback = ({ book }: { book: Book }) => (
   </div>
 );
 
-const BookCard = ({ book }: { book: Book }) => {
+type ViewMode = "list" | "shelf";
+
+const BookCover = ({
+  book,
+  size = "sm",
+}: {
+  book: Book;
+  size?: "sm" | "lg";
+}) => {
   const [imageError, setImageError] = useState(false);
   const coverUrl =
     book.hasCover === false
@@ -333,87 +342,146 @@ const BookCard = ({ book }: { book: Book }) => {
           : null;
 
   return (
-    <ExternalLink href={book.url} styles="block no-underline">
-      <div className="site-motion-lift group py-5 hover:bg-stone-100/70 dark:hover:bg-stone-900/60 sm:px-3">
-        <div className="flex gap-5">
-          <div className="flex-shrink-0">
-            <div className="relative h-28 w-20 overflow-hidden rounded border border-stone-200 bg-stone-100 shadow-xs dark:border-stone-800 dark:bg-stone-900">
-              {coverUrl && !imageError ? (
-                <Image
-                  src={coverUrl}
-                  alt={`${book.title} cover`}
-                  fill
-                  className="object-cover"
-                  sizes="80px"
-                  onLoad={(event) => {
-                    const image = event.currentTarget;
-                    if (image.naturalWidth <= 1 || image.naturalHeight <= 1) {
-                      setImageError(true);
-                    }
-                  }}
-                  onError={() => setImageError(true)}
-                />
-              ) : (
-                <BookCoverFallback book={book} />
-              )}
-            </div>
-          </div>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-              <h3 className="text-base font-semibold leading-snug text-stone-900 transition-colors group-hover:text-teal-800 dark:text-stone-100 dark:group-hover:text-teal-400">
-                {book.title}
-                <ExternalLinkIcon className="ml-1 inline-block h-3.5 w-3.5 align-[-0.1em] opacity-45 transition-opacity group-hover:opacity-100" />
-              </h3>
-              <span className="text-xs font-medium text-stone-400 dark:text-stone-500">
-                {book.category}
-              </span>
-            </div>
-            <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
-              by {book.author}
-            </p>
-            <p className="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
-              {book.note}
-            </p>
-          </div>
-        </div>
-      </div>
-    </ExternalLink>
+    <div
+      className={cn(
+        "relative overflow-hidden rounded border border-stone-200 bg-stone-100 shadow-xs dark:border-stone-800 dark:bg-stone-900",
+        size === "sm" ? "h-28 w-20" : "aspect-[5/7] w-full",
+      )}
+    >
+      {coverUrl && !imageError ? (
+        <Image
+          src={coverUrl}
+          alt={`${book.title} cover`}
+          fill
+          className="object-cover"
+          sizes="140px"
+          onLoad={(event) => {
+            const image = event.currentTarget;
+            if (image.naturalWidth <= 1 || image.naturalHeight <= 1) {
+              setImageError(true);
+            }
+          }}
+          onError={() => setImageError(true)}
+        />
+      ) : (
+        <BookCoverFallback book={book} />
+      )}
+    </div>
   );
 };
 
+const BookCard = ({ book }: { book: Book }) => (
+  <ExternalLink href={book.url} styles="block no-underline">
+    <div className="site-motion-lift group py-5 hover:bg-stone-100/70 dark:hover:bg-stone-900/60 sm:-mx-3 sm:rounded-md sm:px-3">
+      <div className="flex gap-5">
+        <div className="flex-shrink-0">
+          <BookCover book={book} size="sm" />
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <h3 className="text-base font-semibold leading-snug text-stone-900 transition-colors group-hover:text-teal-800 dark:text-stone-100 dark:group-hover:text-teal-400">
+              {book.title}
+              <ExternalLinkIcon className="ml-1 inline-block h-3.5 w-3.5 align-[-0.1em] opacity-45 transition-opacity group-hover:opacity-100" />
+            </h3>
+            <span className="font-mono text-xs text-stone-400 dark:text-stone-500">
+              {book.category}
+            </span>
+          </div>
+          <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+            by {book.author}
+          </p>
+          <p className="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+            {book.note}
+          </p>
+        </div>
+      </div>
+    </div>
+  </ExternalLink>
+);
+
+const BookShelfTile = ({ book }: { book: Book }) => (
+  <ExternalLink
+    href={book.url}
+    styles="group block rounded-md no-underline"
+  >
+    <div className="site-motion-lift flex flex-col">
+      <BookCover book={book} size="lg" />
+      <p
+        className="mt-2.5 line-clamp-2 text-sm font-semibold leading-snug text-stone-900 transition-colors group-hover:text-teal-800 dark:text-stone-100 dark:group-hover:text-teal-400"
+        style={{
+          fontFamily:
+            "var(--font-bricolage), ui-sans-serif, system-ui, sans-serif",
+        }}
+      >
+        {book.title}
+      </p>
+      <p className="mt-0.5 truncate text-xs text-stone-500 dark:text-stone-400">
+        {book.author}
+      </p>
+    </div>
+  </ExternalLink>
+);
+
 const StatusSection = ({
+  index,
   status,
   books,
+  viewMode,
 }: {
+  index: number;
   status: BookStatus;
   books: Book[];
+  viewMode: ViewMode;
 }) => (
   <section id={statusIds[status]} className="w-full scroll-mt-24">
     <div className="border-b border-stone-200 pb-3 dark:border-stone-800">
-      <h2 className="text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100">
-        {status}{" "}
-        <span className="font-normal text-stone-400 dark:text-stone-500">
-          ({books.length})
+      <div className="flex items-baseline justify-between gap-4">
+        <div className="flex items-baseline gap-3">
+          <span className="font-mono text-xs font-medium tabular-nums text-teal-800/80 dark:text-teal-400/80">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <h2 className="text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100">
+            {status}
+          </h2>
+        </div>
+        <span className="text-xs tabular-nums text-stone-400 dark:text-stone-500">
+          {books.length} {books.length === 1 ? "book" : "books"}
         </span>
-      </h2>
+      </div>
       <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
         {statusDescriptions[status]}
       </p>
     </div>
-    <div className="w-full divide-y divide-stone-200 dark:divide-stone-800">
-      {books.map((book) => (
-        <BookCard key={book.isbn || book.title} book={book} />
-      ))}
-    </div>
+    {viewMode === "list" ? (
+      <div className="w-full divide-y divide-stone-200/80 dark:divide-stone-800/80">
+        {books.map((book) => (
+          <BookCard key={book.isbn || book.title} book={book} />
+        ))}
+      </div>
+    ) : (
+      <div className="mt-6 grid grid-cols-3 gap-x-4 gap-y-7 sm:grid-cols-4 md:grid-cols-5">
+        {books.map((book) => (
+          <BookShelfTile key={book.isbn || book.title} book={book} />
+        ))}
+      </div>
+    )}
   </section>
 );
 
 export default function Reading() {
+  const [activeStatus, setActiveStatus] = useState<BookStatus | "All">("All");
+  const [viewMode, setViewMode] = useState<ViewMode>("list");
+
   const booksByStatus = statusOrder.map((status) => ({
     status,
     books: books.filter((book) => book.status === status),
   }));
+
+  const visibleShelves =
+    activeStatus === "All"
+      ? booksByStatus
+      : booksByStatus.filter((shelf) => shelf.status === activeStatus);
 
   return (
     <Container
@@ -421,36 +489,116 @@ export default function Reading() {
       description="Books I am reading, rereading, referencing, and keeping nearby."
     >
       <article className="flex w-full flex-col items-start justify-center">
-        <h1 className="text-3xl font-bold tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl">
-          Reading
-        </h1>
+        <div className="flex w-full flex-wrap items-baseline justify-between gap-3">
+          <h1 className="text-3xl font-bold tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl">
+            Reading
+          </h1>
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-stone-400 tabular-nums dark:text-stone-500">
+            {books.length} books · {statusOrder.length} shelves
+          </p>
+        </div>
+
         <p className="mt-5 text-stone-600 dark:text-stone-400">
           A living reading page rather than a trophy shelf. These are books I am
           reading, rereading, referencing, or keeping nearby because they shape
           how I think about software, work, health, money, and agency.
         </p>
 
-        <div className="mt-8 grid w-full grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-          {booksByStatus.map(({ status, books }) => (
-            <a
-              href={`#${statusIds[status]}`}
-              key={status}
-              aria-label={`Jump to ${status}`}
-              className="rounded-lg border border-stone-200/90 bg-white/65 p-3 no-underline transition-colors hover:border-stone-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:border-stone-800 dark:bg-stone-900/40 dark:hover:border-stone-700 dark:hover:bg-stone-900/80 dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]"
-            >
-              <p className="font-semibold tabular-nums text-stone-900 dark:text-stone-100">
-                {books.length}
-              </p>
-              <p className="mt-0.5 text-stone-500 dark:text-stone-400">
-                {status}
-              </p>
-            </a>
-          ))}
+        <div
+          role="group"
+          aria-label="Filter books by shelf"
+          className="mt-8 grid w-full grid-cols-2 gap-3 text-sm sm:grid-cols-4"
+        >
+          {booksByStatus.map(({ status, books }) => {
+            const isSelected = activeStatus === status;
+            return (
+              <button
+                type="button"
+                key={status}
+                aria-pressed={isSelected}
+                onClick={() =>
+                  setActiveStatus((prev) => (prev === status ? "All" : status))
+                }
+                className={cn(
+                  "cursor-pointer rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]",
+                  isSelected
+                    ? "border-teal-800/35 bg-teal-800/10 dark:border-teal-400/35 dark:bg-teal-400/10"
+                    : "border-stone-200/90 bg-white/65 hover:border-stone-300 hover:bg-white dark:border-stone-800 dark:bg-stone-900/40 dark:hover:border-stone-700 dark:hover:bg-stone-900/80",
+                )}
+              >
+                <p
+                  className={cn(
+                    "font-semibold tabular-nums",
+                    isSelected
+                      ? "text-teal-900 dark:text-teal-300"
+                      : "text-stone-900 dark:text-stone-100",
+                  )}
+                >
+                  {books.length}
+                </p>
+                <p
+                  className={cn(
+                    "mt-0.5",
+                    isSelected
+                      ? "text-teal-800 dark:text-teal-400"
+                      : "text-stone-500 dark:text-stone-400",
+                  )}
+                >
+                  {status}
+                </p>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="mt-12 w-full space-y-12">
-          {booksByStatus.map(({ status, books }) => (
-            <StatusSection key={status} status={status} books={books} />
+        <div className="mt-6 flex w-full items-center justify-between gap-4">
+          <div className="text-xs text-stone-500 dark:text-stone-400">
+            {activeStatus !== "All" ? (
+              <button
+                type="button"
+                onClick={() => setActiveStatus("All")}
+                className="cursor-pointer rounded-sm font-medium text-teal-800 transition-colors hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:text-teal-400 dark:hover:text-teal-300 dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]"
+              >
+                ← Show all shelves
+              </button>
+            ) : (
+              <span>Click any shelf above to filter</span>
+            )}
+          </div>
+
+          <div
+            role="group"
+            aria-label="Reading view mode"
+            className="inline-flex rounded-full border border-stone-200/90 bg-white/65 p-0.5 text-xs dark:border-stone-800 dark:bg-stone-900/40"
+          >
+            {(["list", "shelf"] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={viewMode === mode}
+                onClick={() => setViewMode(mode)}
+                className={cn(
+                  "cursor-pointer rounded-full px-3 py-1 font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 dark:focus-visible:ring-teal-400/50",
+                  viewMode === mode
+                    ? "bg-teal-800/10 text-teal-900 dark:bg-teal-400/15 dark:text-teal-300"
+                    : "text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100",
+                )}
+              >
+                {mode}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 w-full space-y-12">
+          {visibleShelves.map(({ status, books }) => (
+            <StatusSection
+              key={status}
+              index={statusOrder.indexOf(status)}
+              status={status}
+              books={books}
+              viewMode={viewMode}
+            />
           ))}
         </div>
       </article>
