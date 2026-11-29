@@ -75,7 +75,7 @@ const latestItems: LatestItem[] = [
   {
     kind: "Note",
     title: "Health software should feel calm",
-    href: "/notes",
+    href: "/notes#health-software-should-feel-calm",
     excerpt:
       "Clinical tools carry pressure from the room into the interface. The best work is often quiet.",
   },

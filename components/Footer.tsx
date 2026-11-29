@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ExternalLink from "./ExternalLink";
 import ExternalLinkIcon from "./ExternalLinkIcon";
 import {
@@ -12,60 +13,63 @@ export default function Footer() {
     <>
       <div className="mt-24" />
       <hr className="border-stone-200 dark:border-stone-800" />
-      <footer className="my-6 flex flex-wrap items-center justify-between gap-4">
-        <span
-          className="text-sm font-semibold tracking-widest uppercase text-stone-600 dark:text-stone-400"
-          style={{
-            fontFamily:
-              "var(--font-bricolage), ui-sans-serif, system-ui, sans-serif",
-          }}
-        >
-          Dennis Kigen
-        </span>
-        <div className="flex items-center gap-4 text-stone-600 dark:text-stone-400">
+      <footer className="my-6 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/uses#colophon"
+            className="rounded-sm font-medium transition-colors hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:hover:text-teal-400 dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]"
+          >
+            Colophon
+          </Link>
+          <span aria-hidden="true" className="text-stone-300 dark:text-stone-700">
+            ·
+          </span>
           <ExternalLink
             href="https://github.com/denniskigen/denniskigen.com"
-            styles="text-stone-600 dark:text-stone-400"
+            styles="no-underline text-stone-500 dark:text-stone-400"
           >
-            <span className="flex items-center gap-1 text-xs font-medium">
+            <span className="inline-flex items-center gap-1 font-medium">
               Source
-              <ExternalLinkIcon className="h-3.5 w-3.5 opacity-70" />
+              <ExternalLinkIcon className="h-3.5 w-3.5 opacity-65" />
             </span>
           </ExternalLink>
+        </div>
+
+        <div className="flex items-center gap-4 text-stone-500 dark:text-stone-400">
           <ExternalLink
             href="mailto:kigen.work@gmail.com"
             ariaLabel="Email"
-            styles="no-underline text-stone-600 dark:text-stone-400"
+            styles="no-underline text-stone-500 dark:text-stone-400"
           >
             <span aria-hidden="true">
-              <EnvelopeClosedIcon width={19} height={19} />
+              <EnvelopeClosedIcon width={18} height={18} />
             </span>
           </ExternalLink>
           <ExternalLink
             href="https://github.com/denniskigen"
             ariaLabel="GitHub"
-            styles="no-underline text-stone-600 dark:text-stone-400"
+            styles="no-underline text-stone-500 dark:text-stone-400"
           >
             <span aria-hidden="true">
-              <GitHubLogoIcon width={19} height={19} />
+              <GitHubLogoIcon width={18} height={18} />
             </span>
           </ExternalLink>
           <ExternalLink
             href="https://linkedin.com/in/denniskigen"
             ariaLabel="LinkedIn"
-            styles="no-underline text-stone-600 dark:text-stone-400"
+            styles="no-underline text-stone-500 dark:text-stone-400"
           >
             <span aria-hidden="true">
-              <LinkedInLogoIcon width={19} height={19} />
+              <LinkedInLogoIcon width={18} height={18} />
             </span>
           </ExternalLink>
           <ExternalLink
             href="https://x.com/dennisforthewin"
             ariaLabel="X (formerly known as Twitter)"
-            styles="no-underline text-stone-600 dark:text-stone-400"
+            styles="no-underline text-stone-500 dark:text-stone-400"
           >
             <span aria-hidden="true">
-              <TwitterLogoIcon width={19} height={19} />
+              <TwitterLogoIcon width={18} height={18} />
             </span>
           </ExternalLink>
         </div>
