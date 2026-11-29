@@ -274,7 +274,7 @@ function Latest() {
           <Link
             key={`${item.kind}-${item.title}`}
             href={item.href}
-            className={`site-motion-lift group grid gap-1.5 py-4 no-underline hover:bg-stone-100/70 dark:hover:bg-stone-900/60 sm:grid-cols-[6rem_1fr] sm:gap-4 sm:px-3 ${focusStyles}`}
+            className={`site-motion-lift group grid gap-1.5 py-4 no-underline hover:bg-stone-100/70 dark:hover:bg-stone-900/60 sm:-mx-3 sm:grid-cols-[6rem_1fr] sm:gap-4 sm:rounded-md sm:px-3 ${focusStyles}`}
           >
             <span className="text-xs font-medium uppercase tracking-[0.15em] text-stone-400 dark:text-stone-500 sm:pt-1.5">
               {item.kind}
@@ -302,7 +302,7 @@ function Latest() {
 
 function Connect() {
   return (
-    <section className="mt-16 w-full border-t border-stone-200 pt-10 dark:border-stone-800">
+    <section className="mt-16 w-full">
       <h2 className={sectionHeadingStyles}>Connect</h2>
       <p className="mt-6 max-w-xl text-2xl font-bold leading-snug tracking-tight text-stone-950 dark:text-stone-100 sm:text-3xl">
         If you&apos;re in Eldoret, let&apos;s go for a walk, coffee, or a casual

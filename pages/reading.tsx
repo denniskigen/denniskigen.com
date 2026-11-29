@@ -215,13 +215,19 @@ const BookDetailDialog = ({
   onClose: () => void;
 }) => {
   useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [onClose]);
 
   return (
@@ -233,7 +239,7 @@ const BookDetailDialog = ({
       onClick={onClose}
     >
       <div
-        className="site-fade-up relative w-full max-w-lg rounded-xl border border-stone-200 bg-[#faf9f6] p-6 shadow-xl dark:border-stone-800 dark:bg-[#171715]"
+        className="site-fade-up relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-stone-200 bg-[#faf9f6] p-6 shadow-xl dark:border-stone-800 dark:bg-[#171715]"
         onClick={(event) => event.stopPropagation()}
       >
         <button

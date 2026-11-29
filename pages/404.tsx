@@ -16,13 +16,14 @@ export default function NotFound() {
         <h2 className="my-1 text-lg font-medium text-stone-600 dark:text-stone-400">
           Whoa there, Cowboy!
         </h2>
-        <div className="my-8 overflow-hidden rounded-lg border border-stone-200 dark:border-stone-800">
+        <div className="my-8 w-full max-w-[400px] overflow-hidden rounded-lg border border-stone-200 dark:border-stone-800">
           <Image
             src="/dance-off-cowboy.webp"
             alt="dancing cowboy"
             width={400}
             height={378}
-            sizes="400px"
+            className="h-auto w-full"
+            sizes="(max-width: 448px) 100vw, 400px"
             priority={false}
             unoptimized
             placeholder="blur"
