@@ -93,7 +93,12 @@ function renderAccentMark(
   }
 
   if (overlay === "command") {
-    return `<circle cx="${cx}" cy="${cy}" r="8.2" fill="none" stroke="${accent}" stroke-width="4.8"/>`;
+    const scale = opticalSize === "app" ? 0.96 : 1.1;
+    const cmdCx = opticalSize === "app" ? 74.5 : 75.5;
+    const cmdCy = opticalSize === "app" ? 67.5 : 69;
+    const tx = (cmdCx - 12 * scale).toFixed(2);
+    const ty = (cmdCy - 12 * scale).toFixed(2);
+    return `<g transform="translate(${tx} ${ty}) scale(${scale})" fill="none" stroke="${accent}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V9Z"/></g>`;
   }
 
   if (route === "reading") {
