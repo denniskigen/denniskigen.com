@@ -1,6 +1,7 @@
 import Container from "../components/Container";
 import ExternalLink from "../components/ExternalLink";
 import ExternalLinkIcon from "../components/ExternalLinkIcon";
+import FaviconShowcase from "../components/FaviconShowcase";
 import {
   dailyDrivers,
   getUsesSectionId as getSectionId,
@@ -154,6 +155,19 @@ function Colophon({ index }: { index: number }) {
               </span>
             ))}
           </div>
+        </div>
+
+        <div className="grid gap-2 py-4 sm:grid-cols-[13.5rem_1fr] sm:items-start sm:gap-6">
+          <span
+            className="text-[15px] font-semibold text-stone-900 dark:text-stone-100"
+            style={{
+              fontFamily:
+                "var(--font-bricolage), ui-sans-serif, system-ui, sans-serif",
+            }}
+          >
+            Mark
+          </span>
+          <FaviconShowcase />
         </div>
       </div>
     </section>

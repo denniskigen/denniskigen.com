@@ -17,6 +17,7 @@ import booksData from "../data/books.json";
 import { bookmarks } from "../data/bookmarks";
 import { getUsesSectionId, usesSections } from "../data/uses";
 import { workItems } from "../data/work";
+import { triggerFaviconCopyFlash } from "../lib/favicon";
 import { cn } from "../lib/utils";
 import type { ClosePaletteOptions } from "./CommandPaletteContext";
 
@@ -142,6 +143,7 @@ export default function CommandPaletteDialog({
       onClose();
       try {
         await navigator.clipboard.writeText(text);
+        triggerFaviconCopyFlash();
         onNotify(`Copied ${label}`);
       } catch {
         onNotify(text);

@@ -9,6 +9,7 @@ import ExternalLink from "../components/ExternalLink";
 import ExternalLinkIcon from "../components/ExternalLinkIcon";
 import booksData from "../data/books.json";
 import { workItems, type WorkItem } from "../data/work";
+import { triggerFaviconCopyFlash } from "../lib/favicon";
 import { getAllNoteMeta, type NoteMeta } from "../lib/notes";
 import avatar from "../public/dennis-avatar.webp";
 
@@ -248,6 +249,7 @@ function CommandSnippet({ command }: { command: string }) {
     try {
       await navigator.clipboard.writeText(command);
       setCopied(true);
+      triggerFaviconCopyFlash();
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       timeoutRef.current = setTimeout(() => setCopied(false), 1800);
     } catch {

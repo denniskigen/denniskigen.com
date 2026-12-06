@@ -9,6 +9,7 @@
     "lint": "next lint",
     "type-check": "tsc --noEmit",
     "covers:sync": "node scripts/sync-book-covers.mjs",
+    "favicons:generate": "node scripts/generate-favicons.mjs",
     "rss:generate": "node scripts/generate-rss.mjs",
     "test:regression": "node scripts/site-regression-check.mjs"
   },
