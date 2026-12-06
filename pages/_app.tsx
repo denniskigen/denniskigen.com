@@ -2,6 +2,7 @@ import { Bricolage_Grotesque } from "next/font/google";
 import { GeistSans } from "geist/font/sans";
 import { ThemeProvider } from "next-themes";
 import { AppProps } from "next/app";
+import { CommandPaletteProvider } from "../components/CommandPaletteContext";
 import { cn } from "../lib/utils";
 import "../globals.css";
 
@@ -14,8 +15,15 @@ const bricolage = Bricolage_Grotesque({
 function MyApp({ Component, pageProps }: AppProps) {
   return (
     <div className={cn("font-sans", GeistSans.className, bricolage.variable)}>
-      <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
-        <Component {...pageProps} />
+      <ThemeProvider
+        attribute="class"
+        defaultTheme="light"
+        enableSystem={false}
+        disableTransitionOnChange
+      >
+        <CommandPaletteProvider>
+          <Component {...pageProps} />
+        </CommandPaletteProvider>
       </ThemeProvider>
     </div>
   );

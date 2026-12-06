@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useCommandPalette } from "./CommandPaletteContext";
 import ExternalLink from "./ExternalLink";
 import ExternalLinkIcon from "./ExternalLinkIcon";
 import {
@@ -9,6 +10,8 @@ import {
 } from "@radix-ui/react-icons";
 
 export default function Footer() {
+  const { isMac, openPalette } = useCommandPalette();
+
   return (
     <>
       <div className="mt-24" />
@@ -33,6 +36,17 @@ export default function Footer() {
               <ExternalLinkIcon className="h-3.5 w-3.5 opacity-65" />
             </span>
           </ExternalLink>
+          <span aria-hidden="true" className="text-stone-300 dark:text-stone-700">
+            ·
+          </span>
+          <button
+            type="button"
+            onClick={openPalette}
+            aria-label="Open command palette"
+            className="inline-flex cursor-pointer items-center gap-1 rounded-sm font-mono text-[11px] font-medium text-stone-500 transition-colors hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:text-stone-400 dark:hover:text-teal-400 dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]"
+          >
+            {isMac ? "⌘K" : "Ctrl K"}
+          </button>
         </div>
 
         <div className="flex items-center gap-4 text-stone-500 dark:text-stone-400">
