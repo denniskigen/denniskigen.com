@@ -10,16 +10,23 @@ import {
 } from "react";
 import { CheckIcon } from "@radix-ui/react-icons";
 
-const CommandPaletteDialog = dynamic(() => import("./CommandPaletteDialog"), {
+const loadDialog = () => import("./CommandPaletteDialog");
+
+const CommandPaletteDialog = dynamic(loadDialog, {
   ssr: false,
 });
+
+export interface ClosePaletteOptions {
+  restoreFocus?: boolean;
+}
 
 interface CommandPaletteContextValue {
   open: boolean;
   isMac: boolean;
   openPalette: () => void;
-  closePalette: () => void;
+  closePalette: (options?: ClosePaletteOptions) => void;
   togglePalette: () => void;
+  preloadPalette: () => void;
 }
 
 const CommandPaletteContext = createContext<CommandPaletteContextValue>({
@@ -28,10 +35,20 @@ const CommandPaletteContext = createContext<CommandPaletteContextValue>({
   openPalette: () => {},
   closePalette: () => {},
   togglePalette: () => {},
+  preloadPalette: () => {},
 });
 
 export function useCommandPalette() {
   return useContext(CommandPaletteContext);
+}
+
+function detectMacPlatform(): boolean {
+  const nav = navigator as Navigator & {
+    userAgentData?: { platform?: string };
+  };
+  const platform =
+    nav.userAgentData?.platform ?? navigator.platform ?? navigator.userAgent;
+  return /Mac|iPhone|iPad|iPod/i.test(platform);
 }
 
 export function CommandPaletteProvider({ children }: { children: ReactNode }) {
@@ -41,6 +58,13 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<string | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const preloadedRef = useRef(false);
+
+  const preloadPalette = useCallback(() => {
+    if (preloadedRef.current) return;
+    preloadedRef.current = true;
+    void loadDialog();
+  }, []);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -54,33 +78,31 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
     setOpen(true);
   }, []);
 
-  const closePalette = useCallback(() => {
+  const closePalette = useCallback((options?: ClosePaletteOptions) => {
     setOpen(false);
+    const shouldRestoreFocus = options?.restoreFocus ?? true;
     const prev = previousFocusRef.current;
     previousFocusRef.current = null;
-    if (prev && typeof prev.focus === "function") {
+    if (
+      shouldRestoreFocus &&
+      prev &&
+      prev.isConnected &&
+      typeof prev.focus === "function"
+    ) {
       requestAnimationFrame(() => prev.focus());
     }
   }, []);
 
   const togglePalette = useCallback(() => {
-    setOpen((prev) => {
-      if (!prev) {
-        previousFocusRef.current = document.activeElement as HTMLElement | null;
-        setHasOpened(true);
-        return true;
-      }
-      const prevEl = previousFocusRef.current;
-      previousFocusRef.current = null;
-      if (prevEl && typeof prevEl.focus === "function") {
-        requestAnimationFrame(() => prevEl.focus());
-      }
-      return false;
-    });
-  }, []);
+    if (open) {
+      closePalette();
+    } else {
+      openPalette();
+    }
+  }, [closePalette, open, openPalette]);
 
   useEffect(() => {
-    setIsMac(/Mac|iPhone|iPad|iPod/i.test(navigator.platform));
+    setIsMac(detectMacPlatform());
   }, []);
 
   useEffect(() => {
@@ -104,11 +126,15 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
         !event.altKey &&
         !open
       ) {
+        if (document.querySelector('[aria-modal="true"]')) {
+          return;
+        }
         const target = event.target as HTMLElement | null;
         const isEditable =
           target &&
           (target.tagName === "INPUT" ||
             target.tagName === "TEXTAREA" ||
+            target.tagName === "SELECT" ||
             target.isContentEditable);
         if (!isEditable) {
           event.preventDefault();
@@ -123,7 +149,14 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
 
   return (
     <CommandPaletteContext.Provider
-      value={{ open, isMac, openPalette, closePalette, togglePalette }}
+      value={{
+        open,
+        isMac,
+        openPalette,
+        closePalette,
+        togglePalette,
+        preloadPalette,
+      }}
     >
       {children}
 
@@ -135,7 +168,7 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="site-fade-up fixed bottom-6 left-1/2 z-50 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-stone-200 bg-[#faf9f6] px-4 py-2 text-xs font-medium text-stone-800 shadow-lg dark:border-stone-700 dark:bg-[#1c1b18] dark:text-stone-100"
+          className="site-fade-up fixed bottom-6 left-1/2 z-[70] inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-stone-200 bg-[#faf9f6] px-4 py-2 text-xs font-medium text-stone-800 shadow-lg dark:border-stone-700 dark:bg-[#1c1b18] dark:text-stone-100"
         >
           <CheckIcon
             className="h-3.5 w-3.5 text-teal-800 dark:text-teal-400"

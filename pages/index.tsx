@@ -8,18 +8,9 @@ import Container from "../components/Container";
 import ExternalLink from "../components/ExternalLink";
 import ExternalLinkIcon from "../components/ExternalLinkIcon";
 import booksData from "../data/books.json";
+import { workItems, type WorkItem } from "../data/work";
 import { getAllNoteMeta, type NoteMeta } from "../lib/notes";
 import avatar from "../public/dennis-avatar.webp";
-
-interface WorkItem {
-  title: string;
-  url: string;
-  meta: string;
-  description: string;
-  tags: string[];
-  command?: string;
-  external?: boolean;
-}
 
 interface LatestItem {
   kind: string;
@@ -36,46 +27,6 @@ const focusStyles =
 
 const linkedTitleStyles =
   "items-center gap-1.5 text-lg font-bold tracking-tight text-teal-800 transition-colors group-hover:text-teal-700 dark:text-teal-400 dark:group-hover:text-teal-300";
-
-const workItems: WorkItem[] = [
-  {
-    title: "OpenMRS 3",
-    url: "https://openmrs.org/o3/",
-    meta: "OpenMRS / Platform",
-    description:
-      "Frontend platform work for OpenMRS, a widely used open-source EMR, with module federation, extensions, and ways for implementers to ship without forking core.",
-    tags: ["React", "TypeScript", "Platform"],
-    external: true,
-  },
-  {
-    title: "O3 Docs",
-    url: "https://o3-docs.vercel.app",
-    meta: "Documentation / Contributor onboarding",
-    description:
-      "Documentation shaped around the path a new implementer or contributor walks, from first install to production-ready frontend modules.",
-    tags: ["Docs", "MDX", "DX"],
-    external: true,
-  },
-  {
-    title: "create-o3-app",
-    url: "https://github.com/openmrs/create-o3-app",
-    meta: "Tooling / Scaffolding",
-    description:
-      "A CLI for scaffolding OpenMRS 3 frontend modules with the boring-but-important setup handled.",
-    tags: ["Node", "TypeScript", "CLI"],
-    command: "npm create @openmrs/o3-app@latest",
-    external: true,
-  },
-  {
-    title: "O3 Form Builder",
-    url: "https://github.com/openmrs/openmrs-esm-form-builder",
-    meta: "Clinical workflows / Forms",
-    description:
-      "A calmer path for building, testing, and publishing OpenMRS forms used in real clinical workflows.",
-    tags: ["Forms", "OpenMRS", "UX"],
-    external: true,
-  },
-];
 
 const staticLatestItems: LatestItem[] = [
   {

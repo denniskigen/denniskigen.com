@@ -10,7 +10,7 @@ import {
 } from "@radix-ui/react-icons";
 
 export default function Footer() {
-  const { isMac, openPalette } = useCommandPalette();
+  const { isMac, openPalette, preloadPalette } = useCommandPalette();
 
   return (
     <>
@@ -42,6 +42,8 @@ export default function Footer() {
           <button
             type="button"
             onClick={openPalette}
+            onMouseEnter={preloadPalette}
+            onFocus={preloadPalette}
             aria-label="Open command palette"
             className="inline-flex cursor-pointer items-center gap-1 rounded-sm font-mono text-[11px] font-medium text-stone-500 transition-colors hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:text-stone-400 dark:hover:text-teal-400 dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]"
           >

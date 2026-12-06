@@ -16,16 +16,18 @@ import {
 import booksData from "../data/books.json";
 import { bookmarks } from "../data/bookmarks";
 import { getUsesSectionId, usesSections } from "../data/uses";
+import { workItems } from "../data/work";
 import { cn } from "../lib/utils";
+import type { ClosePaletteOptions } from "./CommandPaletteContext";
 
 type CommandGroup =
   | "Navigate"
   | "Actions"
   | "Selected work"
+  | "Links"
   | "Books"
   | "Bookmarks"
-  | "Uses"
-  | "Links";
+  | "Uses";
 
 type CommandKind =
   | "page"
@@ -50,7 +52,7 @@ interface CommandItem {
 }
 
 interface CommandPaletteDialogProps {
-  onClose: () => void;
+  onClose: (options?: ClosePaletteOptions) => void;
   onNotify: (message: string) => void;
 }
 
@@ -58,10 +60,10 @@ const GROUP_ORDER: CommandGroup[] = [
   "Navigate",
   "Actions",
   "Selected work",
+  "Links",
   "Books",
   "Bookmarks",
   "Uses",
-  "Links",
 ];
 
 function scoreItem(item: CommandItem, tokens: string[]): number {
@@ -119,13 +121,16 @@ export default function CommandPaletteDialog({
   const isDark = resolvedTheme === "dark";
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const optionRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const keyboardNavRef = useRef(false);
+  const lastPointerRef = useRef<{ x: number; y: number } | null>(null);
 
   const commands = useMemo<CommandItem[]>(() => {
     const go = (href: string) => {
-      onClose();
-      router.push(href);
+      onClose({ restoreFocus: false });
+      void router.push(href);
     };
 
     const openExternal = (url: string) => {
@@ -236,57 +241,18 @@ export default function CommandPaletteDialog({
       },
     ];
 
-    const workCommands: CommandItem[] = [
-      {
-        id: "work-openmrs3",
-        group: "Selected work",
-        kind: "work",
-        title: "OpenMRS 3",
-        subtitle: "Frontend platform for open-source EMR",
-        badge: "Platform",
-        keywords: "openmrs o3 react typescript module federation emr health",
-        external: true,
-        defaultVisible: true,
-        run: () => openExternal("https://openmrs.org/o3/"),
-      },
-      {
-        id: "work-o3-docs",
-        group: "Selected work",
-        kind: "work",
-        title: "O3 Docs",
-        subtitle: "Implementer and contributor documentation",
-        badge: "Docs",
-        keywords: "docs mdx dx onboarding openmrs documentation",
-        external: true,
-        defaultVisible: true,
-        run: () => openExternal("https://o3-docs.vercel.app"),
-      },
-      {
-        id: "work-create-o3-app",
-        group: "Selected work",
-        kind: "work",
-        title: "create-o3-app",
-        subtitle: "CLI for scaffolding OpenMRS 3 frontend modules",
-        badge: "CLI",
-        keywords: "cli node typescript scaffolding openmrs",
-        external: true,
-        defaultVisible: true,
-        run: () => openExternal("https://github.com/openmrs/create-o3-app"),
-      },
-      {
-        id: "work-form-builder",
-        group: "Selected work",
-        kind: "work",
-        title: "O3 Form Builder",
-        subtitle: "Building, testing, and publishing clinical forms",
-        badge: "Forms",
-        keywords: "forms openmrs ux clinical workflows",
-        external: true,
-        defaultVisible: true,
-        run: () =>
-          openExternal("https://github.com/openmrs/openmrs-esm-form-builder"),
-      },
-    ];
+    const workCommands: CommandItem[] = workItems.map((work) => ({
+      id: `work-${work.id}`,
+      group: "Selected work",
+      kind: "work",
+      title: work.title,
+      subtitle: work.shortDescription,
+      badge: work.badge,
+      keywords: work.keywords,
+      external: work.external,
+      defaultVisible: true,
+      run: () => (work.external ? openExternal(work.url) : go(work.url)),
+    }));
 
     const linkCommands: CommandItem[] = [
       {
@@ -384,44 +350,74 @@ export default function CommandPaletteDialog({
       ...navCommands,
       ...actionCommands,
       ...workCommands,
+      ...linkCommands,
       ...bookCommands,
       ...bookmarkCommands,
       ...usesCommands,
-      ...linkCommands,
     ];
   }, [isDark, onClose, onNotify, router, setTheme]);
 
-  const filtered = useMemo(() => {
+  const { grouped, flatItems, flatIndexById } = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
-    if (!trimmed) {
-      return commands.filter((item) => item.defaultVisible);
+    const isSearching = trimmed.length > 0;
+
+    let scored: Array<{ item: CommandItem; score: number }>;
+    if (!isSearching) {
+      scored = commands
+        .filter((item) => item.defaultVisible)
+        .map((item) => ({ item, score: 0 }));
+    } else {
+      const tokens = trimmed.split(/\s+/).filter(Boolean);
+      scored = commands
+        .map((item) => ({ item, score: scoreItem(item, tokens) }))
+        .filter(({ score }) => score > 0)
+        .sort((a, b) => b.score - a.score);
     }
 
-    const tokens = trimmed.split(/\s+/).filter(Boolean);
-    return commands
-      .map((item) => ({ item, score: scoreItem(item, tokens) }))
-      .filter(({ score }) => score > 0)
-      .sort((a, b) => b.score - a.score)
-      .map(({ item }) => item);
+    const groupMap = new Map<
+      CommandGroup,
+      { items: CommandItem[]; topScore: number }
+    >();
+    for (const { item, score } of scored) {
+      const entry = groupMap.get(item.group);
+      if (entry) {
+        entry.items.push(item);
+        if (score > entry.topScore) entry.topScore = score;
+      } else {
+        groupMap.set(item.group, { items: [item], topScore: score });
+      }
+    }
+
+    const presentGroups = GROUP_ORDER.filter((group) => groupMap.has(group));
+    if (isSearching) {
+      presentGroups.sort((a, b) => {
+        const diff = groupMap.get(b)!.topScore - groupMap.get(a)!.topScore;
+        if (diff !== 0) return diff;
+        return GROUP_ORDER.indexOf(a) - GROUP_ORDER.indexOf(b);
+      });
+    }
+
+    const nextGrouped = presentGroups.map((group) => ({
+      group,
+      items: groupMap.get(group)!.items,
+    }));
+
+    const nextFlatItems = nextGrouped.flatMap((section) => section.items);
+    const nextFlatIndexById = new Map<string, number>();
+    nextFlatItems.forEach((item, index) => {
+      nextFlatIndexById.set(item.id, index);
+    });
+
+    return {
+      grouped: nextGrouped,
+      flatItems: nextFlatItems,
+      flatIndexById: nextFlatIndexById,
+    };
   }, [commands, query]);
 
-  const grouped = useMemo(() => {
-    const map = new Map<CommandGroup, CommandItem[]>();
-    for (const item of filtered) {
-      const list = map.get(item.group) ?? [];
-      list.push(item);
-      map.set(item.group, list);
-    }
-    return GROUP_ORDER.filter((group) => map.has(group)).map((group) => ({
-      group,
-      items: map.get(group)!,
-    }));
-  }, [filtered]);
-
-  const flatItems = useMemo(
-    () => grouped.flatMap((section) => section.items),
-    [grouped],
-  );
+  const safeActiveIndex =
+    flatItems.length === 0 ? 0 : Math.min(activeIndex, flatItems.length - 1);
+  const activeItem = flatItems[safeActiveIndex];
 
   useEffect(() => {
     setActiveIndex(0);
@@ -435,28 +431,57 @@ export default function CommandPaletteDialog({
     const handleGlobalEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
+        event.stopImmediatePropagation();
         onClose();
       }
     };
-    window.addEventListener("keydown", handleGlobalEscape);
+
+    const handleRouteChange = () => {
+      onClose({ restoreFocus: false });
+    };
+
+    window.addEventListener("keydown", handleGlobalEscape, true);
+    router.events.on("routeChangeStart", handleRouteChange);
 
     return () => {
-      window.removeEventListener("keydown", handleGlobalEscape);
+      window.removeEventListener("keydown", handleGlobalEscape, true);
+      router.events.off("routeChangeStart", handleRouteChange);
       document.body.style.overflow = previousOverflow;
     };
-  }, [onClose]);
+  }, [onClose, router.events]);
 
   useEffect(() => {
-    const activeItem = flatItems[activeIndex];
     if (!activeItem) return;
     const node = optionRefs.current.get(activeItem.id);
     node?.scrollIntoView({ block: "nearest" });
-  }, [activeIndex, flatItems]);
+  }, [activeItem]);
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === "Escape") {
+    if (event.key === "Tab") {
+      const container = dialogRef.current;
+      if (!container) return;
+      const focusable = Array.from(
+        container.querySelectorAll<HTMLElement>(
+          'input:not([disabled]), button:not([disabled]):not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) return;
+
+      const currentIdx = focusable.indexOf(
+        document.activeElement as HTMLElement,
+      );
       event.preventDefault();
-      onClose();
+      if (event.shiftKey) {
+        const nextIdx =
+          currentIdx <= 0 ? focusable.length - 1 : currentIdx - 1;
+        focusable[nextIdx]?.focus();
+      } else {
+        const nextIdx =
+          currentIdx === -1 || currentIdx >= focusable.length - 1
+            ? 0
+            : currentIdx + 1;
+        focusable[nextIdx]?.focus();
+      }
       return;
     }
 
@@ -464,38 +489,41 @@ export default function CommandPaletteDialog({
 
     if (event.key === "ArrowDown" || (event.ctrlKey && event.key === "n")) {
       event.preventDefault();
+      keyboardNavRef.current = true;
       setActiveIndex((prev) => (prev + 1) % flatItems.length);
     } else if (
       event.key === "ArrowUp" ||
       (event.ctrlKey && event.key === "p")
     ) {
       event.preventDefault();
+      keyboardNavRef.current = true;
       setActiveIndex(
         (prev) => (prev - 1 + flatItems.length) % flatItems.length,
       );
-    } else if (event.key === "Home") {
+    } else if (event.key === "Home" && query === "") {
       event.preventDefault();
+      keyboardNavRef.current = true;
       setActiveIndex(0);
-    } else if (event.key === "End") {
+    } else if (event.key === "End" && query === "") {
       event.preventDefault();
+      keyboardNavRef.current = true;
       setActiveIndex(flatItems.length - 1);
-    } else if (event.key === "Enter") {
+    } else if (event.key === "Enter" && document.activeElement === inputRef.current) {
       event.preventDefault();
-      flatItems[activeIndex]?.run();
+      activeItem?.run();
     }
   };
-
-  const activeItem = flatItems[activeIndex];
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-stone-950/40 px-4 pt-[12vh] backdrop-blur-[2px]"
-      onClick={onClose}
+      className="fixed inset-0 z-[60] flex items-start justify-center bg-stone-950/40 px-4 pt-[12vh] backdrop-blur-[2px]"
+      onClick={() => onClose()}
     >
       <div
+        ref={dialogRef}
         className="site-fade-up flex max-h-[72vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-stone-200 bg-[#faf9f6] shadow-2xl dark:border-stone-800 dark:bg-[#171715]"
         onClick={(event) => event.stopPropagation()}
         onKeyDown={handleKeyDown}
@@ -509,9 +537,12 @@ export default function CommandPaletteDialog({
             ref={inputRef}
             type="text"
             role="combobox"
+            aria-label="Search commands and content"
             aria-expanded="true"
             aria-controls="command-palette-listbox"
-            aria-activedescendant={activeItem ? `cmd-${activeItem.id}` : undefined}
+            aria-activedescendant={
+              activeItem ? `cmd-${activeItem.id}` : undefined
+            }
             aria-autocomplete="list"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -525,16 +556,16 @@ export default function CommandPaletteDialog({
                 setQuery("");
                 inputRef.current?.focus();
               }}
-              className="shrink-0 cursor-pointer rounded px-1.5 py-0.5 text-[11px] font-medium text-stone-400 hover:bg-stone-200/60 hover:text-stone-700 dark:text-stone-500 dark:hover:bg-stone-800 dark:hover:text-stone-200"
+              className="shrink-0 cursor-pointer rounded px-1.5 py-0.5 text-[11px] font-medium text-stone-400 hover:bg-stone-200/60 hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 dark:text-stone-500 dark:hover:bg-stone-800 dark:hover:text-stone-200 dark:focus-visible:ring-teal-400/50"
             >
               Clear
             </button>
           )}
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => onClose()}
             aria-label="Close command palette"
-            className="shrink-0 cursor-pointer rounded border border-stone-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-stone-400 transition-colors hover:text-stone-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-500 dark:hover:text-stone-200"
+            className="shrink-0 cursor-pointer rounded border border-stone-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-stone-400 transition-colors hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-500 dark:hover:text-stone-200 dark:focus-visible:ring-teal-400/50"
           >
             <span className="hidden sm:inline">ESC</span>
             <span className="sm:hidden">Close</span>
@@ -559,8 +590,8 @@ export default function CommandPaletteDialog({
                 </div>
                 <div className="space-y-0.5">
                   {section.items.map((item) => {
-                    const flatIdx = flatItems.indexOf(item);
-                    const isActive = flatIdx === activeIndex;
+                    const flatIdx = flatIndexById.get(item.id) ?? 0;
+                    const isActive = flatIdx === safeActiveIndex;
                     const isCopyAction = item.id.startsWith("action-copy");
 
                     return (
@@ -572,10 +603,25 @@ export default function CommandPaletteDialog({
                           else optionRefs.current.delete(item.id);
                         }}
                         type="button"
+                        tabIndex={-1}
                         role="option"
                         aria-selected={isActive}
-                        onMouseMove={() => {
-                          if (activeIndex !== flatIdx) setActiveIndex(flatIdx);
+                        onMouseDown={(event) => event.preventDefault()}
+                        onPointerMove={(event) => {
+                          const last = lastPointerRef.current;
+                          const moved =
+                            !last ||
+                            Math.abs(event.clientX - last.x) > 1 ||
+                            Math.abs(event.clientY - last.y) > 1;
+                          lastPointerRef.current = {
+                            x: event.clientX,
+                            y: event.clientY,
+                          };
+                          if (keyboardNavRef.current && !moved) return;
+                          keyboardNavRef.current = false;
+                          if (safeActiveIndex !== flatIdx) {
+                            setActiveIndex(flatIdx);
+                          }
                         }}
                         onClick={item.run}
                         className={cn(
@@ -594,7 +640,10 @@ export default function CommandPaletteDialog({
                             )}
                           >
                             {isCopyAction ? (
-                              <CopyIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                              <CopyIcon
+                                className="h-4 w-4 shrink-0"
+                                aria-hidden="true"
+                              />
                             ) : (
                               <CommandIcon kind={item.kind} isDark={isDark} />
                             )}

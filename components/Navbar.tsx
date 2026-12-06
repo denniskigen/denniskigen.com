@@ -20,7 +20,7 @@ export default function Navbar() {
   const { pathname } = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
-  const { isMac, openPalette } = useCommandPalette();
+  const { isMac, openPalette, preloadPalette } = useCommandPalette();
   const [mounted, setMounted] = useState(false);
   const isDark = mounted && resolvedTheme === "dark";
 
@@ -83,6 +83,8 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openPalette}
+              onMouseEnter={preloadPalette}
+              onFocus={preloadPalette}
               aria-label="Open command palette"
               aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
               title={
