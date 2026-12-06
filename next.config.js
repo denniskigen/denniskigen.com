@@ -1,5 +1,8 @@
 module.exports = {
   transpilePackages: ["geist"],
+  experimental: {
+    scrollRestoration: true,
+  },
   async redirects() {
     return [
       {

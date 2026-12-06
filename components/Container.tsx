@@ -31,12 +31,12 @@ export default function Container({
   const canonicalUrl = `https://denniskigen.com${canonicalPath}`;
   const themeColor = resolvedTheme === "dark" ? "#121210" : "#faf9f6";
   const meta = {
-    title: title ?? "Dennis Kigen",
+    title: title ?? "Dennis Kigen — Frontend Engineer",
     description:
       description ??
       "Frontend engineer building calm interfaces, open-source health software, and tools that help teams ship.",
     type: type ?? "website",
-    image: image ?? "https://denniskigen.com/dennis-avatar.webp",
+    image: image ?? "https://denniskigen.com/og-image.png",
     date,
     ...customMeta,
   };
@@ -57,7 +57,7 @@ export default function Container({
           </>
         )}
         <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
         <link
           rel="apple-touch-icon"
           sizes="180x180"
@@ -80,11 +80,16 @@ export default function Container({
         <meta name="theme-color" content={themeColor} />
         <meta name="color-scheme" content="light dark" />
         <meta property="og:type" content={meta.type} />
+        <meta property="og:locale" content="en_US" />
         <meta property="og:site_name" content="Dennis Kigen" />
         <meta property="og:description" content={meta.description} />
         <meta property="og:title" content={meta.title} />
         <meta property="og:image" content={meta.image} />
-        <meta name="twitter:card" content="summary" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={meta.title} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:creator" content="@dennisforthewin" />
         <meta name="twitter:title" content={meta.title} />
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={meta.image} />

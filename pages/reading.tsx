@@ -369,7 +369,7 @@ export default function Reading() {
 
   return (
     <Container
-      title="Dennis Kigen - Reading"
+      title="Reading — Dennis Kigen"
       description="Books I am reading, rereading, referencing, and keeping nearby."
     >
       <article className="flex w-full flex-col items-start justify-center">

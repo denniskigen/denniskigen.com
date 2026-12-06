@@ -1,5 +1,6 @@
 import type { GetStaticProps } from "next";
 import { useEffect, useRef, useState } from "react";
+import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, CheckIcon, CopyIcon } from "@radix-ui/react-icons";
@@ -109,9 +110,55 @@ export const getStaticProps: GetStaticProps<HomeProps> = async () => {
   };
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://denniskigen.com/#person",
+      name: "Dennis Kigen",
+      url: "https://denniskigen.com/",
+      image: "https://denniskigen.com/dennis-avatar.webp",
+      jobTitle: "Frontend Engineer",
+      worksFor: {
+        "@type": "Organization",
+        name: "OpenMRS",
+        url: "https://openmrs.org/",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Eldoret",
+        addressCountry: "KE",
+      },
+      sameAs: [
+        "https://github.com/denniskigen",
+        "https://linkedin.com/in/denniskigen",
+        "https://x.com/dennisforthewin",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://denniskigen.com/#website",
+      url: "https://denniskigen.com/",
+      name: "Dennis Kigen",
+      description:
+        "Frontend engineer building open-source health software at OpenMRS. Reading, bookmarks, and tools.",
+      publisher: {
+        "@id": "https://denniskigen.com/#person",
+      },
+    },
+  ],
+};
+
 export default function Home({ latestNote }: HomeProps) {
   return (
     <Container description="Helping build O3, the modern OpenMRS frontend used by implementers around the world. Notes on frontend craft, documentation, and developer experience.">
+      <Head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      </Head>
       <div className="flex grow flex-col items-start justify-center">
         <Hero />
         <Currently />

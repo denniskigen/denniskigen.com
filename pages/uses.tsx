@@ -515,7 +515,7 @@ export default function Uses() {
 
   return (
     <Container
-      title="Dennis Kigen - Uses"
+      title="Uses — Dennis Kigen"
       description="Tools, services, and gear I use for focused work."
     >
       <article className="flex w-full flex-col items-start justify-center">

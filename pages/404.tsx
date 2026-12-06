@@ -5,7 +5,7 @@ import Container from "../components/Container";
 export default function NotFound() {
   return (
     <Container
-      title="404 – Dennis Kigen"
+      title="404 — Dennis Kigen"
       description="Page not found."
       noIndex
     >

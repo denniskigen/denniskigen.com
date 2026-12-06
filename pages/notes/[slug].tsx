@@ -61,7 +61,7 @@ export default function NoteDetail({
 }: NoteDetailProps) {
   return (
     <Container
-      title={`${note.title} – Dennis Kigen`}
+      title={`${note.title} — Dennis Kigen`}
       description={note.summary}
       type="article"
       date={note.date || undefined}

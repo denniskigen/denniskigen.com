@@ -3,7 +3,6 @@ import { GeistSans } from "geist/font/sans";
 import { ThemeProvider } from "next-themes";
 import { AppProps } from "next/app";
 import { cn } from "../lib/utils";
-import { useScrollRestoration } from "../lib/useScrollRestoration";
 import "../globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -13,9 +12,6 @@ const bricolage = Bricolage_Grotesque({
 });
 
 function MyApp({ Component, pageProps }: AppProps) {
-  // Initialize scroll restoration
-  useScrollRestoration();
-
   return (
     <div className={cn("font-sans", GeistSans.className, bricolage.variable)}>
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>

@@ -24,7 +24,7 @@ export const getStaticProps: GetStaticProps<NotesPageProps> = async () => {
 export default function Notes({ notes }: NotesPageProps) {
   return (
     <Container
-      title="Dennis Kigen - Notes"
+      title="Notes — Dennis Kigen"
       description="Short notes on health software, developer experience, craft, and personal work."
     >
       <article className="flex w-full flex-col items-start justify-center">
