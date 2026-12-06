@@ -21,6 +21,7 @@ export default function LivingFavicon() {
   const [isHidden, setIsHidden] = useState(false);
   const [copiedFlash, setCopiedFlash] = useState(false);
   const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastUriRef = useRef<string | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -72,29 +73,33 @@ export default function LivingFavicon() {
     });
     const dataUri = svgToDataUri(svg);
 
-    let link = document.querySelector<HTMLLinkElement>(
-      'link[data-living-favicon="true"]',
-    );
-    if (!link) {
-      link = document.createElement("link");
-      link.rel = "icon";
-      link.type = "image/svg+xml";
-      link.dataset.livingFavicon = "true";
-      document.head.appendChild(link);
-    }
+    if (lastUriRef.current === dataUri) return;
+    lastUriRef.current = dataUri;
 
-    if (link.href !== dataUri) {
-      link.href = dataUri;
-    }
-
-    // Keep static SVG link in sync as well so browsers inspecting the first SVG icon match
-    const staticSvgLink = document.querySelector<HTMLLinkElement>(
-      'link[rel="icon"][type="image/svg+xml"]:not([data-living-favicon="true"])',
+    // Remove all competing static icon links (e.g. sizes="32x32" .ico/.png)
+    // so Chromium/Dia's FaviconDriver doesn't outrank the live SVG icon,
+    // and replace with a fresh <link> node to force an immediate tab repaint.
+    const existingIcons = document.head.querySelectorAll<HTMLLinkElement>(
+      'link[rel="icon"], link[rel="shortcut icon"]',
     );
-    if (staticSvgLink && staticSvgLink.href !== dataUri) {
-      staticSvgLink.href = dataUri;
-    }
-  }, [mounted, resolvedTheme, pathname, daylight, isHidden, paletteOpen, copiedFlash]);
+    existingIcons.forEach((node) => node.remove());
+
+    const nextLink = document.createElement("link");
+    nextLink.rel = "icon";
+    nextLink.type = "image/svg+xml";
+    nextLink.sizes = "any";
+    nextLink.dataset.livingFavicon = "true";
+    nextLink.href = dataUri;
+    document.head.appendChild(nextLink);
+  }, [
+    mounted,
+    resolvedTheme,
+    pathname,
+    daylight,
+    isHidden,
+    paletteOpen,
+    copiedFlash,
+  ]);
 
   return null;
 }
