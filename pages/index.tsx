@@ -9,6 +9,7 @@ import ExternalLink from "../components/ExternalLink";
 import ExternalLinkIcon from "../components/ExternalLinkIcon";
 import { projects, type WorkItem } from "../data/work";
 import { triggerFaviconCopyFlash } from "../lib/favicon";
+import { cn } from "../lib/utils";
 import { getAllNoteMeta, type NoteMeta } from "../lib/notes";
 import avatar from "../public/dennis-avatar.webp";
 
@@ -268,9 +269,6 @@ function OpenMRS() {
           without changing the chart&apos;s source code.
         </p>
         <p>
-          I also mentor OpenMRS fellows and review code across the O3 frontend.
-        </p>
-        <p>
           I built the visual editor in{" "}
           <ProjectLink project={projects.formBuilder} /> so teams can design
           clinical forms without writing JSON. I also work on the schema editor
@@ -289,6 +287,16 @@ function OpenMRS() {
         </p>
       </div>
       <CommandSnippet command={projects.cli.command} />
+      <p className={cn(proseStyles, "mt-4")}>
+        I also mentor OpenMRS fellows. Nethmi Rodrigo{" "}
+        <ExternalLink
+          href="https://talk.openmrs.org/t/my-openmrs-frontend-fellowship-journey-2024/42879"
+          styles={proseLinkStyles}
+        >
+          wrote about her first month
+        </ExternalLink>
+        .
+      </p>
     </section>
   );
 }
