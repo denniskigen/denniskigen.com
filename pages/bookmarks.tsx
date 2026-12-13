@@ -62,7 +62,7 @@ export default function Bookmarks() {
   return (
     <Container
       title="Bookmarks — Dennis Kigen"
-      description="Links I keep around for software, work, health, and thinking."
+      description="Links I keep coming back to and why I saved them."
     >
       <article className="flex w-full flex-col items-start justify-center">
         <div className="flex w-full flex-wrap items-baseline justify-between gap-3">

@@ -34,7 +34,7 @@ export default function Container({
     title: title ?? "Dennis Kigen — Frontend Engineer",
     description:
       description ??
-      "Frontend engineer building calm interfaces, open-source health software, and tools that help teams ship.",
+      "I’m Dennis Kigen, a frontend engineer in Eldoret, Kenya. I help maintain OpenMRS, an open-source medical record system.",
     type: type ?? "website",
     image: image ?? "https://denniskigen.com/og-image.png",
     date,

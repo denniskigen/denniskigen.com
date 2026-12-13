@@ -82,7 +82,7 @@ export default function FaviconShowcase() {
   return (
     <div className="space-y-4">
       <p className="text-[15.5px] leading-relaxed text-stone-600 dark:text-stone-400">
-        A bespoke Bricolage Grotesque <span className="font-mono text-sm">d.</span>{" "}
+        A Bricolage Grotesque <span className="font-mono text-sm">d.</span>{" "}
         mark with optical sizing for 16px tabs and 180px app tiles. The live
         tab icon adapts to the active theme, page, copy actions, tab focus, and
         Eldoret daylight.

@@ -424,7 +424,7 @@ export default function Reading() {
   return (
     <Container
       title="Reading — Dennis Kigen"
-      description="Books I am reading, rereading, referencing, and keeping nearby."
+      description="What I’m reading, what I keep within reach and why."
     >
       <article className="flex w-full flex-col items-start justify-center">
         <div className="flex w-full flex-wrap items-baseline justify-between gap-3">

@@ -176,7 +176,7 @@ export default function CommandPaletteDialog({
         group: "Navigate",
         kind: "bookmark",
         title: "Bookmarks",
-        subtitle: `${bookmarks.length} essays and field-guide links`,
+        subtitle: `${bookmarks.length} links I keep coming back to`,
         keywords: "bookmarks links essays articles saved",
         defaultVisible: true,
         run: () => go("/bookmarks"),

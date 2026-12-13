@@ -183,7 +183,7 @@ export default function Uses() {
   return (
     <Container
       title="Uses — Dennis Kigen"
-      description="Tools, services, and gear I use for focused work."
+      description="What I use to write code, test it and take notes."
     >
       <article className="flex w-full flex-col items-start justify-center">
         <div className="flex w-full flex-wrap items-baseline justify-between gap-3">
