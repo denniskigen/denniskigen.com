@@ -196,9 +196,11 @@ export default function Uses() {
         </div>
 
         <p className="mt-5 text-stone-600 dark:text-stone-400">
-          The tools and objects that currently earn a place in my day. I like
-          things that reduce friction, make careful work easier, and quietly get
-          out of the way.
+          What I use to write code, test it and take notes. If you&apos;re
+          curious about the little icon in your browser tab, you can{" "}
+          <a href="#colophon" className="text-teal-800 underline underline-offset-4 dark:text-teal-400">
+            try it at different times of day in Eldoret
+          </a>.
         </p>
 
         <section

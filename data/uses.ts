@@ -35,13 +35,13 @@ export const dailyDrivers: DailyDriver[] = [
   {
     label: "Core Stack",
     title: "React, TypeScript & Playwright",
-    detail: "Tailwind CSS, Testing Library, and Prettier to stay calm.",
+    detail: "I use Testing Library for components and Playwright for end-to-end tests.",
     href: "#tech",
   },
   {
     label: "Thinking",
     title: "Obsidian & Moleskine",
-    detail: "Fast digital capture paired with slow paper for rough sketches.",
+    detail: "I keep notes in Obsidian and sketch ideas on paper.",
     href: "#desktop-apps",
   },
 ];

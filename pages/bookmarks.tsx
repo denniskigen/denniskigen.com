@@ -75,8 +75,7 @@ export default function Bookmarks() {
         </div>
 
         <p className="mt-5 text-stone-600 dark:text-stone-400">
-          Links I keep around because they changed how I think about software,
-          work, health, or agency. More field guide than inbox.
+          Links I keep coming back to and why I saved them.
         </p>
 
         <div
