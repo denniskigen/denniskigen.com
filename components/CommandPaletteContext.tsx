@@ -113,6 +113,7 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (!open && document.querySelector('[aria-modal="true"]')) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         togglePalette();
@@ -126,9 +127,6 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
         !event.altKey &&
         !open
       ) {
-        if (document.querySelector('[aria-modal="true"]')) {
-          return;
-        }
         const target = event.target as HTMLElement | null;
         const isEditable =
           target &&

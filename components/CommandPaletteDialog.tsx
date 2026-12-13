@@ -312,9 +312,8 @@ export default function CommandPaletteDialog({
       subtitle: `${book.author} — ${book.note}`,
       badge: book.status,
       keywords: `book reading ${book.author} ${book.category} ${book.status} ${book.note}`,
-      external: true,
       defaultVisible: false,
-      run: () => openExternal(book.url),
+      run: () => go(`/reading?book=${book.slug}`),
     }));
 
     const bookmarkCommands: CommandItem[] = bookmarks.map((bookmark, idx) => ({

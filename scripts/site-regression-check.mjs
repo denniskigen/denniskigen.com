@@ -71,3 +71,4 @@ assert.ok(
     'href="https://talk.openmrs.org/t/introducing-dennis-kigen-new-frontend-development-fellow-mentor/37806"',
   ),
 );
+assert.ok(readingWithTracking.includes('aria-haspopup="dialog"'));

@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useRouter } from "next/router";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Cross2Icon } from "@radix-ui/react-icons";
 import Container from "../components/Container";
@@ -37,13 +38,6 @@ const statusOrder: BookStatus[] = [
   "Reference",
   "Read",
 ];
-
-const statusDescriptions: Record<BookStatus, string> = {
-  "Reading now": "Open loops and active obsessions.",
-  "Returning to": "Books I reread because they keep paying rent.",
-  Reference: "Manuals, field guides, and books I dip into as needed.",
-  Read: "Finished shelves that still left a mark.",
-};
 
 const statusIds: Record<BookStatus, string> = {
   "Reading now": "reading-now",
@@ -130,7 +124,7 @@ const BookCover = ({
       {book.cover && !imageError ? (
         <Image
           src={book.cover}
-          alt={`${book.title} cover`}
+          alt=""
           fill
           className="object-cover"
           sizes="140px"
@@ -147,8 +141,18 @@ const BookCover = ({
   );
 };
 
-const BookCard = ({ book }: { book: Book }) => (
-  <ExternalLink href={book.url} styles="block no-underline">
+interface BookProps {
+  book: Book;
+  onSelect: (book: Book) => void;
+}
+
+const BookCard = ({ book, onSelect }: BookProps) => (
+  <button
+    type="button"
+    aria-haspopup="dialog"
+    onClick={() => onSelect(book)}
+    className="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-400"
+  >
     <div className="site-motion-lift group py-5 hover:bg-stone-100/70 dark:hover:bg-stone-900/60 sm:-mx-3 sm:rounded-md sm:px-3">
       <div className="flex gap-5">
         <div className="flex-shrink-0">
@@ -159,9 +163,8 @@ const BookCard = ({ book }: { book: Book }) => (
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <h3 className="text-base font-semibold leading-snug text-stone-900 transition-colors group-hover:text-teal-800 dark:text-stone-100 dark:group-hover:text-teal-400">
               {book.title}
-              <ExternalLinkIcon className="ml-1 inline-block h-3.5 w-3.5 align-[-0.1em] opacity-45 transition-opacity group-hover:opacity-100" />
             </h3>
-            <span className="font-mono text-xs text-stone-400 dark:text-stone-500">
+            <span className="font-mono text-xs text-stone-500 dark:text-stone-400">
               {book.category}
             </span>
           </div>
@@ -174,18 +177,13 @@ const BookCard = ({ book }: { book: Book }) => (
         </div>
       </div>
     </div>
-  </ExternalLink>
+  </button>
 );
 
-const BookShelfTile = ({
-  book,
-  onSelect,
-}: {
-  book: Book;
-  onSelect: (book: Book) => void;
-}) => (
+const BookShelfTile = ({ book, onSelect }: BookProps) => (
   <button
     type="button"
+    aria-haspopup="dialog"
     onClick={() => onSelect(book)}
     className="group block w-full cursor-pointer rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]"
   >
@@ -214,39 +212,68 @@ const BookDetailDialog = ({
   book: Book;
   onClose: () => void;
 }) => {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const startedOnBackdrop = useRef(false);
+
   useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const previousFocus = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !event.defaultPrevented) {
-        onClose();
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus === document.body) {
+        document
+          .getElementById("reading-title")
+          ?.focus({ preventScroll: true });
+      } else if (
+        previousFocus instanceof HTMLElement &&
+        previousFocus.isConnected
+      ) {
+        previousFocus.focus({ preventScroll: true });
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [onClose]);
+  }, []);
 
   return (
-    <div
-      role="dialog"
+    <dialog
+      ref={dialogRef}
+      onKeyDown={(event) => {
+        if (event.key !== "Tab") return;
+        const controls =
+          event.currentTarget.querySelectorAll<HTMLElement>("button, a[href]");
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.target === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
       aria-modal="true"
       aria-labelledby="book-dialog-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/40 p-4 backdrop-blur-[2px]"
-      onClick={onClose}
+      className="fixed inset-0 m-auto max-h-none w-full max-w-lg overflow-visible bg-transparent p-4 text-inherit backdrop:bg-stone-950/40 backdrop:backdrop-blur-[2px]"
+      onPointerDown={(event) => {
+        startedOnBackdrop.current = event.target === event.currentTarget;
+      }}
+      onClick={(event) => {
+        if (startedOnBackdrop.current && event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
     >
-      <div
-        className="site-fade-up relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-stone-200 bg-[#faf9f6] p-6 shadow-xl dark:border-stone-800 dark:bg-[#171715]"
-        onClick={(event) => event.stopPropagation()}
-      >
+      <div className="site-fade-up relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-stone-200 bg-[#faf9f6] p-6 shadow-xl dark:border-stone-800 dark:bg-[#171715]">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close book details"
-          className="absolute top-4 right-4 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-stone-200/60 hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 dark:text-stone-500 dark:hover:bg-stone-800 dark:hover:text-stone-200 dark:focus-visible:ring-teal-400/50"
+          className="absolute top-4 right-4 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-stone-500 transition-colors hover:bg-stone-200/60 hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200 dark:focus-visible:ring-teal-400/50"
         >
           <Cross2Icon width={16} height={16} />
         </button>
@@ -278,14 +305,16 @@ const BookDetailDialog = ({
                 href={book.url}
                 styles="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-medium no-underline text-teal-800 transition-colors hover:border-stone-300 hover:text-teal-700 dark:border-stone-700 dark:bg-stone-900 dark:text-teal-400 dark:hover:border-stone-600 dark:hover:text-teal-300"
               >
-                View book
+                {book.url.startsWith("https://www.amazon.com/")
+                  ? "View on Amazon"
+                  : "View book"}
                 <ExternalLinkIcon className="h-3.5 w-3.5 opacity-75" />
               </ExternalLink>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 };
 
@@ -313,28 +342,21 @@ const StatusSection = ({
             {status}
           </h2>
         </div>
-        <span className="text-xs tabular-nums text-stone-400 dark:text-stone-500">
+        <span className="text-xs tabular-nums text-stone-500 dark:text-stone-400">
           {books.length} {books.length === 1 ? "book" : "books"}
         </span>
       </div>
-      <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
-        {statusDescriptions[status]}
-      </p>
     </div>
     {viewMode === "list" ? (
       <div className="w-full divide-y divide-stone-200/80 dark:divide-stone-800/80">
         {books.map((book) => (
-          <BookCard key={book.slug} book={book} />
+          <BookCard key={book.slug} book={book} onSelect={onSelectBook} />
         ))}
       </div>
     ) : (
       <div className="mt-6 grid grid-cols-3 gap-x-4 gap-y-7 sm:grid-cols-4 md:grid-cols-5">
         {books.map((book) => (
-          <BookShelfTile
-            key={book.slug}
-            book={book}
-            onSelect={onSelectBook}
-          />
+          <BookShelfTile key={book.slug} book={book} onSelect={onSelectBook} />
         ))}
       </div>
     )}
@@ -342,12 +364,44 @@ const StatusSection = ({
 );
 
 export default function Reading() {
-  const [activeStatus, setActiveStatus] = useState<BookStatus | "All">("All");
-  const [activeCategory, setActiveCategory] = useState<BookCategory | "All">(
-    "All",
-  );
-  const [viewMode, setViewMode] = useState<ViewMode>("shelf");
-  const [selectedBook, setSelectedBook] = useState<Book | null>(null);
+  const router = useRouter();
+  const { query } = router;
+  const activeStatus =
+    statusOrder.find((status) => statusIds[status] === query.shelf) ?? "All";
+  const activeCategory =
+    categoryOrder.find((category) => category === query.topic) ?? "All";
+  const viewMode = query.view === "list" ? "list" : "shelf";
+  const selectedBook = books.find((book) => book.slug === query.book);
+  const openedFromShelf = useRef(false);
+
+  useEffect(() => {
+    if (!selectedBook) openedFromShelf.current = false;
+  }, [selectedBook]);
+
+  function updateReading(
+    changes: Partial<
+      Record<"shelf" | "topic" | "view" | "book", string | null>
+    >,
+  ) {
+    const next = { ...query };
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next[key] = value;
+      else delete next[key];
+    }
+    const url = { pathname: router.pathname, query: next };
+    const options = { shallow: true, scroll: false };
+    if (changes.book) {
+      openedFromShelf.current = true;
+      void router.push(url, undefined, options);
+    } else {
+      void router.replace(url, undefined, options);
+    }
+  }
+
+  function closeBook() {
+    if (openedFromShelf.current) router.back();
+    else updateReading({ book: null });
+  }
 
   const booksMatchingCategory =
     activeCategory === "All"
@@ -374,24 +428,26 @@ export default function Reading() {
     >
       <article className="flex w-full flex-col items-start justify-center">
         <div className="flex w-full flex-wrap items-baseline justify-between gap-3">
-          <h1 className="text-3xl font-bold tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl">
+          <h1
+            id="reading-title"
+            tabIndex={-1}
+            className="text-3xl font-bold tracking-tight text-stone-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 dark:text-stone-50 dark:focus-visible:outline-teal-400 sm:text-4xl"
+          >
             Reading
           </h1>
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-stone-400 tabular-nums dark:text-stone-500">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-stone-500 tabular-nums dark:text-stone-400">
             {books.length} books · {statusOrder.length} shelves
           </p>
         </div>
 
         <p className="mt-5 text-stone-600 dark:text-stone-400">
-          A living reading page rather than a trophy shelf. These are books I am
-          reading, rereading, referencing, or keeping nearby because they shape
-          how I think about software, work, health, money, and agency.
+          What I&apos;m reading, what I keep within reach and why.
         </p>
 
         <div
           role="group"
           aria-label="Filter books by shelf"
-          className="mt-8 grid w-full grid-cols-2 gap-3 text-sm sm:grid-cols-4"
+          className="mt-5 grid w-full grid-cols-2 gap-2 text-sm sm:grid-cols-4"
         >
           {booksByStatus.map(({ status, books }) => {
             const isSelected = activeStatus === status;
@@ -401,35 +457,29 @@ export default function Reading() {
                 key={status}
                 aria-pressed={isSelected}
                 onClick={() =>
-                  setActiveStatus((prev) => (prev === status ? "All" : status))
+                  updateReading({
+                    shelf: isSelected ? null : statusIds[status],
+                  })
                 }
                 className={cn(
-                  "cursor-pointer rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]",
+                  "flex cursor-pointer items-center justify-between gap-1 rounded-lg border px-2.5 py-2 text-left text-xs sm:text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]",
                   isSelected
                     ? "border-teal-800/35 bg-teal-800/10 dark:border-teal-400/35 dark:bg-teal-400/10"
                     : "border-stone-200/90 bg-white/65 hover:border-stone-300 hover:bg-white dark:border-stone-800 dark:bg-stone-900/40 dark:hover:border-stone-700 dark:hover:bg-stone-900/80",
                 )}
               >
-                <p
-                  className={cn(
-                    "font-semibold tabular-nums",
+                <span
+                  className={
                     isSelected
                       ? "text-teal-900 dark:text-teal-300"
-                      : "text-stone-900 dark:text-stone-100",
-                  )}
-                >
-                  {books.length}
-                </p>
-                <p
-                  className={cn(
-                    "mt-0.5",
-                    isSelected
-                      ? "text-teal-800 dark:text-teal-400"
-                      : "text-stone-500 dark:text-stone-400",
-                  )}
+                      : "text-stone-700 dark:text-stone-300"
+                  }
                 >
                   {status}
-                </p>
+                </span>
+                <span className="font-semibold tabular-nums">
+                  {books.length}
+                </span>
               </button>
             );
           })}
@@ -444,7 +494,7 @@ export default function Reading() {
             <button
               type="button"
               aria-pressed={activeCategory === "All"}
-              onClick={() => setActiveCategory("All")}
+              onClick={() => updateReading({ topic: null })}
               className={cn(
                 "cursor-pointer rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]",
                 activeCategory === "All"
@@ -462,9 +512,7 @@ export default function Reading() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() =>
-                    setActiveCategory((prev) =>
-                      prev === category ? "All" : category,
-                    )
+                    updateReading({ topic: isSelected ? null : category })
                   }
                   className={cn(
                     "cursor-pointer rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]",
@@ -489,7 +537,9 @@ export default function Reading() {
                 key={mode}
                 type="button"
                 aria-pressed={viewMode === mode}
-                onClick={() => setViewMode(mode)}
+                onClick={() =>
+                  updateReading({ view: mode === "shelf" ? null : mode })
+                }
                 className={cn(
                   "cursor-pointer rounded-full px-3 py-1 font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 dark:focus-visible:ring-teal-400/50",
                   viewMode === mode
@@ -503,7 +553,7 @@ export default function Reading() {
           </div>
         </div>
 
-        <div className="mt-10 w-full space-y-12">
+        <div className="mt-7 w-full space-y-12">
           {visibleShelves.length > 0 ? (
             visibleShelves.map(({ status, books }) => (
               <StatusSection
@@ -512,7 +562,7 @@ export default function Reading() {
                 status={status}
                 books={books}
                 viewMode={viewMode}
-                onSelectBook={setSelectedBook}
+                onSelectBook={(book) => updateReading({ book: book.slug })}
               />
             ))
           ) : (
@@ -522,8 +572,7 @@ export default function Reading() {
                 <button
                   type="button"
                   onClick={() => {
-                    setActiveStatus("All");
-                    setActiveCategory("All");
+                    updateReading({ shelf: null, topic: null });
                   }}
                   className="mt-3 cursor-pointer rounded-sm font-medium text-teal-800 underline underline-offset-4 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
                 >
@@ -536,10 +585,7 @@ export default function Reading() {
       </article>
 
       {selectedBook && (
-        <BookDetailDialog
-          book={selectedBook}
-          onClose={() => setSelectedBook(null)}
-        />
+        <BookDetailDialog book={selectedBook} onClose={closeBook} />
       )}
     </Container>
   );
