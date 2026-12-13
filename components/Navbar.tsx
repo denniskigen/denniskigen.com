@@ -44,7 +44,7 @@ export default function Navbar() {
       data-active={scrolled}
       className="sticky top-0 z-20 flex h-16 items-center border-b border-transparent bg-[#faf9f6]/80 backdrop-blur-md backdrop-saturate-150 transition-colors data-[active=true]:border-stone-200/80 dark:bg-[#121210]/80 dark:data-[active=true]:border-stone-800/80"
     >
-      <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-6 sm:gap-4 sm:px-8">
+      <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-2 px-3 min-[360px]:gap-3 min-[360px]:px-6 sm:gap-4 sm:px-8">
         <Link
           href="/"
           className="shrink-0 rounded-sm text-sm font-semibold tracking-tight text-stone-900 transition-colors hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:text-stone-100 dark:hover:text-teal-400 dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]"
@@ -56,8 +56,8 @@ export default function Navbar() {
           Dennis<span className="hidden sm:inline"> Kigen</span>
         </Link>
 
-        <div className="flex items-center gap-2.5 sm:gap-5">
-          <nav aria-label="Primary" className="flex items-center gap-3 sm:gap-5">
+        <div className="flex items-center gap-1.5 min-[360px]:gap-2.5 sm:gap-5">
+          <nav aria-label="Primary" className="flex items-center gap-2 min-[360px]:gap-3 sm:gap-5">
             {navItems.map((item) => {
               const isCurrent =
                 pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -100,7 +100,7 @@ export default function Navbar() {
                 className="shrink-0"
                 aria-hidden="true"
               />
-              <kbd className="hidden font-mono text-[11px] font-medium text-stone-400 sm:inline dark:text-stone-400">
+              <kbd className="hidden font-mono text-[11px] font-medium text-stone-500 sm:inline dark:text-stone-400">
                 {isMac ? "⌘K" : "Ctrl K"}
               </kbd>
             </button>

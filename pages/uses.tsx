@@ -31,7 +31,7 @@ const Section = ({
           {title}
         </h2>
       </div>
-      <span className="text-xs tabular-nums text-stone-400 dark:text-stone-500">
+      <span className="text-xs tabular-nums text-stone-500 dark:text-stone-400">
         {items.length} {items.length === 1 ? "item" : "items"}
       </span>
     </div>
@@ -84,7 +84,7 @@ function Colophon({ index }: { index: number }) {
             Colophon
           </h2>
         </div>
-        <span className="text-xs text-stone-400 dark:text-stone-500">
+        <span className="text-xs text-stone-500 dark:text-stone-400">
           This site
         </span>
       </div>
@@ -149,7 +149,7 @@ function Colophon({ index }: { index: number }) {
                 <span className="font-medium text-stone-700 dark:text-stone-300">
                   {swatch.name}
                 </span>
-                <span className="font-mono text-[11px] text-stone-400 dark:text-stone-500">
+                <span className="font-mono text-[11px] text-stone-500 dark:text-stone-400">
                   {swatch.hex}
                 </span>
               </span>
@@ -190,7 +190,7 @@ export default function Uses() {
           <h1 className="text-3xl font-bold tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl">
             Uses
           </h1>
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-stone-400 tabular-nums dark:text-stone-500">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-stone-500 tabular-nums dark:text-stone-400">
             {totalItems} tools · {sections.length} categories
           </p>
         </div>
@@ -207,7 +207,7 @@ export default function Uses() {
           aria-label="Daily drivers"
           className="mt-9 w-full"
         >
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-stone-400 dark:text-stone-500">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-stone-500 dark:text-stone-400">
             Daily drivers
           </p>
           <div className="mt-3 grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
@@ -248,7 +248,7 @@ export default function Uses() {
               className="inline-flex items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/65 px-2.5 py-1 text-xs font-medium text-stone-700 no-underline transition-colors hover:border-stone-300 hover:bg-white hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:border-stone-800 dark:bg-stone-900/40 dark:text-stone-300 dark:hover:border-stone-700 dark:hover:bg-stone-900/80 dark:hover:text-teal-400 dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]"
             >
               <span>{section.title}</span>
-              <span className="tabular-nums text-stone-400 dark:text-stone-500">
+              <span className="tabular-nums text-stone-500 dark:text-stone-400">
                 {section.items.length}
               </span>
             </a>

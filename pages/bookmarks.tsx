@@ -39,7 +39,7 @@ const BookmarkLink = ({ bookmark }: { bookmark: Bookmark }) => {
             {bookmark.title}
             <ExternalLinkIcon className="ml-1 inline-block h-3.5 w-3.5 align-[-0.1em] opacity-55 transition-opacity group-hover:opacity-100" />
           </span>
-          <span className="font-mono text-xs text-stone-400 dark:text-stone-500">
+          <span className="font-mono text-xs text-stone-500 dark:text-stone-400">
             {formatDomain(bookmark.url)}
           </span>
         </div>
@@ -69,7 +69,7 @@ export default function Bookmarks() {
           <h1 className="text-3xl font-bold tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl">
             Bookmarks
           </h1>
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-stone-400 tabular-nums dark:text-stone-500">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-stone-500 tabular-nums dark:text-stone-400">
             {bookmarks.length} links · {categories.length} categories
           </p>
         </div>
@@ -95,7 +95,7 @@ export default function Bookmarks() {
             )}
           >
             <span>All</span>
-            <span className="tabular-nums opacity-65">{bookmarks.length}</span>
+            <span className="tabular-nums">{bookmarks.length}</span>
           </button>
 
           {categories.map((category) => {
@@ -118,7 +118,7 @@ export default function Bookmarks() {
                 )}
               >
                 <span>{category}</span>
-                <span className="tabular-nums opacity-65">{count}</span>
+                <span className="tabular-nums">{count}</span>
               </button>
             );
           })}
@@ -142,7 +142,7 @@ export default function Bookmarks() {
                       {category}
                     </h2>
                   </div>
-                  <span className="text-xs tabular-nums text-stone-400 dark:text-stone-500">
+                  <span className="text-xs tabular-nums text-stone-500 dark:text-stone-400">
                     {categoryBookmarks.length}{" "}
                     {categoryBookmarks.length === 1 ? "link" : "links"}
                   </span>

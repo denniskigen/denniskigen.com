@@ -126,7 +126,7 @@ export default function FaviconShowcase() {
                   <span>Dark tab</span>
                 </span>
               </div>
-              <p className="font-mono text-[11px] text-stone-400 dark:text-stone-500">
+              <p className="font-mono text-[11px] text-stone-500 dark:text-stone-400">
                 16px optical · 180px tile
                 {liveDaylight ? ` · Eldoret: ${liveDaylight}` : ""}
               </p>
@@ -158,7 +158,7 @@ export default function FaviconShowcase() {
 
         {showDaylightControls && (
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-stone-200/70 pt-2.5 dark:border-stone-800/70">
-            <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-stone-400 dark:text-stone-500">
+            <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400">
               Eldoret sky
             </span>
             {daylightOptions.map((option) => {

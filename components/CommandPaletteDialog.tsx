@@ -531,7 +531,7 @@ export default function CommandPaletteDialog({
       >
         <div className="flex items-center gap-3 border-b border-stone-200 px-4 py-3.5 dark:border-stone-800">
           <MagnifyingGlassIcon
-            className="h-4 w-4 shrink-0 text-stone-400 dark:text-stone-500"
+            className="h-4 w-4 shrink-0 text-stone-500 dark:text-stone-400"
             aria-hidden="true"
           />
           <input
@@ -548,7 +548,7 @@ export default function CommandPaletteDialog({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search books, bookmarks, tools..."
-            className="w-full bg-transparent text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none dark:text-stone-100 dark:placeholder:text-stone-500"
+            className="w-full bg-transparent text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none dark:text-stone-100 dark:placeholder:text-stone-400"
           />
           {query && (
             <button
@@ -557,7 +557,7 @@ export default function CommandPaletteDialog({
                 setQuery("");
                 inputRef.current?.focus();
               }}
-              className="shrink-0 cursor-pointer rounded px-1.5 py-0.5 text-[11px] font-medium text-stone-400 hover:bg-stone-200/60 hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 dark:text-stone-500 dark:hover:bg-stone-800 dark:hover:text-stone-200 dark:focus-visible:ring-teal-400/50"
+              className="shrink-0 cursor-pointer rounded px-1.5 py-0.5 text-[11px] font-medium text-stone-500 hover:bg-stone-200/60 hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200 dark:focus-visible:ring-teal-400/50"
             >
               Clear
             </button>
@@ -566,7 +566,7 @@ export default function CommandPaletteDialog({
             type="button"
             onClick={() => onClose()}
             aria-label="Close command palette"
-            className="shrink-0 cursor-pointer rounded border border-stone-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-stone-400 transition-colors hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-500 dark:hover:text-stone-200 dark:focus-visible:ring-teal-400/50"
+            className="shrink-0 cursor-pointer rounded border border-stone-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-stone-500 transition-colors hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-400 dark:hover:text-stone-200 dark:focus-visible:ring-teal-400/50"
           >
             <span className="hidden sm:inline">ESC</span>
             <span className="sm:hidden">Close</span>
@@ -586,7 +586,7 @@ export default function CommandPaletteDialog({
           ) : (
             grouped.map((section) => (
               <div key={section.group} className="mb-2 last:mb-0">
-                <div className="px-2.5 pt-2 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-400 dark:text-stone-500">
+                <div className="px-2.5 pt-2 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400">
                   {section.group}
                 </div>
                 <div className="space-y-0.5">
@@ -637,7 +637,7 @@ export default function CommandPaletteDialog({
                             className={cn(
                               isActive
                                 ? "text-teal-800 dark:text-teal-400"
-                                : "text-stone-400 dark:text-stone-500",
+                                : "text-stone-500 dark:text-stone-400",
                             )}
                           >
                             {isCopyAction ? (
@@ -663,7 +663,7 @@ export default function CommandPaletteDialog({
 
                         <div className="flex shrink-0 items-center gap-2">
                           {item.badge && (
-                            <span className="hidden rounded-full border border-stone-200/80 px-2 py-0.5 font-mono text-[10px] text-stone-400 sm:inline-block dark:border-stone-700/80 dark:text-stone-500">
+                            <span className="hidden rounded-full border border-stone-200/80 px-2 py-0.5 font-mono text-[10px] text-stone-500 sm:inline-block dark:border-stone-700/80 dark:text-stone-400">
                               {item.badge}
                             </span>
                           )}
@@ -698,7 +698,7 @@ export default function CommandPaletteDialog({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-stone-200 px-4 py-2 text-[11px] text-stone-400 dark:border-stone-800 dark:text-stone-500">
+        <div className="flex items-center justify-between border-t border-stone-200 px-4 py-2 text-[11px] text-stone-500 dark:border-stone-800 dark:text-stone-400">
           <div className="hidden items-center gap-3 sm:flex">
             <span>↑↓ Navigate</span>
             <span>↵ Select</span>
