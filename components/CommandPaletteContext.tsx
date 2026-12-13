@@ -106,6 +106,15 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (typeof window.requestIdleCallback !== "function") {
+      const timeout = setTimeout(preloadPalette, 1500);
+      return () => clearTimeout(timeout);
+    }
+    const handle = window.requestIdleCallback(preloadPalette);
+    return () => window.cancelIdleCallback(handle);
+  }, [preloadPalette]);
+
+  useEffect(() => {
     return () => {
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     };
