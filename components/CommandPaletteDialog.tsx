@@ -156,7 +156,7 @@ export default function CommandPaletteDialog({
         group: "Navigate",
         kind: "page",
         title: "Home",
-        subtitle: "Overview, currently, and selected work",
+        subtitle: "OpenMRS 3, AMPATH and contact details",
         keywords: "home index overview start dennis",
         defaultVisible: true,
         run: () => go("/"),

@@ -49,3 +49,25 @@ assert.equal(
   "light dark",
   "home page should advertise light and dark color schemes",
 );
+
+assert.ok(home.includes('href="https://o3-docs.openmrs.org/"'));
+assert.ok(home.includes('href="https://openmrs.org/o3/"'));
+assert.ok(
+  home.includes('href="https://github.com/openmrs/openmrs-esm-form-builder"'),
+);
+assert.ok(home.includes('href="https://github.com/openmrs/create-o3-app"'));
+assert.ok(home.includes('aria-label="Copy npm create @openmrs/o3-app@latest"'));
+assert.ok(home.includes('href="mailto:kigen.work@gmail.com"'));
+assert.ok(
+  home.includes('href="https://github.com/openmrs/openmrs-esm-patient-chart"'),
+);
+assert.ok(home.includes('href="https://github.com/openmrs/openmrs-esm-core"'));
+assert.ok(home.includes('href="https://github.com/AMPATH/ng2-amrs"'));
+assert.ok(
+  home.includes('href="https://github.com/AMPATH/ngx-openmrs-formentry"'),
+);
+assert.ok(
+  home.includes(
+    'href="https://talk.openmrs.org/t/introducing-dennis-kigen-new-frontend-development-fellow-mentor/37806"',
+  ),
+);

@@ -3,25 +3,17 @@ import { useEffect, useRef, useState } from "react";
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, CheckIcon, CopyIcon } from "@radix-ui/react-icons";
+import { CheckIcon, CopyIcon } from "@radix-ui/react-icons";
 import Container from "../components/Container";
 import ExternalLink from "../components/ExternalLink";
 import ExternalLinkIcon from "../components/ExternalLinkIcon";
-import booksData from "../data/books.json";
-import { workItems, type WorkItem } from "../data/work";
+import { projects, type WorkItem } from "../data/work";
 import { triggerFaviconCopyFlash } from "../lib/favicon";
 import { getAllNoteMeta, type NoteMeta } from "../lib/notes";
 import avatar from "../public/dennis-avatar.webp";
 
-interface LatestItem {
-  kind: string;
-  title: string;
-  href: string;
-  excerpt?: string;
-}
-
 const sectionHeadingStyles =
-  "text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100";
+  "text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-100";
 
 const focusStyles =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6] dark:focus-visible:ring-teal-400/50 dark:focus-visible:ring-offset-[#121210]";
@@ -29,27 +21,11 @@ const focusStyles =
 const linkedTitleStyles =
   "items-center gap-1.5 text-lg font-bold tracking-tight text-teal-800 transition-colors group-hover:text-teal-700 dark:text-teal-400 dark:group-hover:text-teal-300";
 
-const staticLatestItems: LatestItem[] = [
-  {
-    kind: "Bookmark",
-    title: "Quality Software",
-    href: "/bookmarks",
-    excerpt:
-      "A saved essay on polish, care, and the little signs that someone paid attention.",
-  },
-  {
-    kind: "Reading",
-    title: "Working in Public",
-    href: "/reading",
-    excerpt:
-      "Important for understanding why maintainers burn out and what healthier stewardship asks for.",
-  },
-  {
-    kind: "Uses",
-    title: "React, TypeScript, Playwright, and the tools nearby",
-    href: "/uses",
-  },
-];
+const proseLinkStyles =
+  "font-medium text-teal-800 underline underline-offset-4 decoration-teal-800/40 hover:decoration-teal-800 dark:text-teal-400 dark:decoration-teal-400/40 dark:hover:decoration-teal-400";
+
+const proseStyles =
+  "mt-3 space-y-4 text-pretty text-base leading-7 text-stone-700 dark:text-stone-300 sm:text-[17px] sm:leading-[1.75]";
 
 interface HomeProps {
   latestNote: NoteMeta | null;
@@ -104,7 +80,7 @@ const structuredData = {
 
 export default function Home({ latestNote }: HomeProps) {
   return (
-    <Container description="Helping build O3, the modern OpenMRS frontend used by implementers around the world. Notes on frontend craft, documentation, and developer experience.">
+    <Container description="I’m Dennis Kigen, a frontend engineer in Eldoret, Kenya. I help maintain OpenMRS and build tools for people who adapt it to their clinics.">
       <Head>
         <script
           type="application/ld+json"
@@ -113,9 +89,9 @@ export default function Home({ latestNote }: HomeProps) {
       </Head>
       <div className="flex grow flex-col items-start justify-center">
         <Hero />
-        <Currently />
-        <SelectedWork />
-        <Latest latestNote={latestNote} />
+        <OpenMRS />
+        <Ampath />
+        {latestNote && <Latest note={latestNote} />}
         <Connect />
       </div>
     </Container>
@@ -147,89 +123,41 @@ function Hero() {
 
   return (
     <section className="site-fade-up w-full">
-      <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start gap-4 sm:gap-6 sm:flex-row sm:items-center">
         <Image
           alt="Dennis Kigen"
-          className="h-[96px] w-[96px] rounded-full object-cover ring-1 ring-stone-900/10 shadow-md dark:ring-stone-100/15"
+          className="h-18 w-18 sm:h-24 sm:w-24 rounded-full object-cover ring-1 ring-stone-900/10 shadow-md dark:ring-stone-100/15"
           src={avatar}
           height={128}
           width={128}
-          sizes="96px"
+          sizes="(min-width: 640px) 96px, 72px"
           priority={true}
           placeholder="blur"
         />
         <div className="min-w-0 flex-1 space-y-3">
           <h1 className="text-3xl font-bold leading-[1.14] tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl">
-            I&apos;m Dennis Kigen, a frontend engineer building open-source
-            health software at OpenMRS.
+            I&apos;m Dennis Kigen, a frontend engineer based in Eldoret, Kenya.
           </h1>
-          <p className="max-w-2xl text-base leading-7 text-stone-600 dark:text-stone-400">
-            I work on O3, the modern OpenMRS frontend used by implementers
-            worldwide — focusing on calm interfaces, documentation, and
-            developer experience.
+          <p className="max-w-2xl text-base leading-7 text-stone-700 dark:text-stone-300">
+            I help maintain{" "}
+            <ExternalLink href="https://openmrs.org/" styles={proseLinkStyles}>
+              OpenMRS
+            </ExternalLink>
+            , an open-source medical record system used by healthcare providers
+            around the world. I joined the original OpenMRS 3 (O3) frontend team
+            while working at AMPATH in western Kenya.
           </p>
         </div>
       </div>
 
-      <div className="mt-8 flex flex-col gap-1 text-sm text-stone-500 dark:text-stone-400 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-2">
-        <span>
-          Eldoret, Kenya
-          {eldoretTime && (
-            <span className="tabular-nums text-stone-400 dark:text-stone-500">
-              {" "}
-              · {eldoretTime} EAT
-            </span>
-          )}
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm sm:pl-[120px]">
+        <span className="min-w-[4.75rem] tabular-nums text-stone-600 dark:text-stone-400">
+          {eldoretTime && `${eldoretTime} EAT`}
         </span>
-        <span aria-hidden="true" className="hidden text-stone-300 dark:text-stone-700 sm:inline">
-          ·
-        </span>
-        <span>Open-source contributor</span>
-        <span aria-hidden="true" className="hidden text-stone-300 dark:text-stone-700 sm:inline">
-          ·
-        </span>
-        <span>Frontend systems &amp; DX</span>
-      </div>
-    </section>
-  );
-}
-
-const readingNowTitles = booksData
-  .filter((book) => book.status === "Reading now")
-  .map((book) => book.title.split(":")[0]);
-
-function formatList(items: string[]) {
-  if (items.length <= 1) return items[0] ?? "";
-  if (items.length === 2) return `${items[0]} and ${items[1]}`;
-  return `${items.slice(0, -1).join(", ")}, and ${items.at(-1)}`;
-}
-
-function Currently() {
-  return (
-    <section className="mt-16 w-full">
-      <h2 className={sectionHeadingStyles}>Currently</h2>
-      <div className="mt-5 border-l-2 border-teal-700/35 pl-5 text-stone-700 dark:border-teal-400/35 dark:text-stone-300">
-        <p>
-          Most of my energy is going into O3 platform improvements,
-          product-facing clinical features, and tooling that helps contributors
-          ship with confidence.
-        </p>
-        <p className="mt-3 text-stone-600 dark:text-stone-400">
-          Outside the day-to-day, I care about interfaces that stay quiet under
-          pressure, writing docs that respect a newcomer&apos;s time, and
-          keeping open-source collaboration sustainable.
-        </p>
-        {readingNowTitles.length > 0 && (
-          <p className="mt-3 text-sm text-stone-500 dark:text-stone-400">
-            <Link
-              href="/reading"
-              className={`rounded-sm font-medium text-teal-800 transition-colors hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300 ${focusStyles}`}
-            >
-              Currently reading
-            </Link>
-            : {formatList(readingNowTitles)}.
-          </p>
-        )}
+        <ExternalLink href="https://github.com/denniskigen">
+          GitHub
+        </ExternalLink>
+        <ExternalLink href="mailto:kigen.work@gmail.com">Email</ExternalLink>
       </div>
     </section>
   );
@@ -258,153 +186,173 @@ function CommandSnippet({ command }: { command: string }) {
   };
 
   return (
-    <div className="relative z-10 mt-4 flex items-center justify-between gap-3 rounded-md border border-stone-200/90 bg-[#faf9f6] px-3 py-2 font-mono text-xs text-stone-700 dark:border-stone-800 dark:bg-[#121210] dark:text-stone-300">
-      <div className="flex min-w-0 items-center gap-2">
+    <div className="mt-4 flex items-center justify-between gap-1 rounded-md border border-stone-200/90 py-1 pl-2 pr-0.5 font-mono text-xs text-stone-700 max-[360px]:-mx-2 sm:gap-3 sm:px-3 sm:py-2 dark:border-stone-800 dark:text-stone-300">
+      <div className="flex min-w-0 items-baseline gap-2">
         <span
           aria-hidden="true"
-          className="select-none text-teal-800/75 dark:text-teal-400/75"
+          className="select-none text-teal-800/75 max-[360px]:hidden dark:text-teal-400/75"
         >
           $
         </span>
-        <code className="truncate">{command}</code>
+        <code className="min-w-0 overflow-x-auto whitespace-nowrap">
+          {command}
+        </code>
       </div>
       <button
         type="button"
         onClick={handleCopy}
         aria-label={copied ? "Copied command" : `Copy ${command}`}
-        className={`inline-flex shrink-0 cursor-pointer items-center gap-1 rounded px-2 py-1 font-sans text-[11px] font-medium transition-colors ${
+        className={`inline-flex size-8 shrink-0 cursor-pointer items-center justify-center gap-1 rounded font-sans text-[11px] font-medium transition-colors sm:size-auto sm:px-2 sm:py-1 ${
           copied
             ? "text-teal-800 dark:text-teal-400"
             : "text-stone-500 hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100"
         } ${focusStyles}`}
       >
         {copied ? (
-          <>
-            <CheckIcon width={13} height={13} aria-hidden="true" />
-            <span>Copied</span>
-          </>
+          <CheckIcon aria-hidden="true" />
         ) : (
-          <>
-            <CopyIcon width={13} height={13} aria-hidden="true" />
-            <span>Copy</span>
-          </>
+          <CopyIcon aria-hidden="true" />
         )}
+        <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
       </button>
     </div>
   );
 }
 
-function WorkLink({ work }: { work: WorkItem }) {
-  const titleLinkClasses = `inline-flex ${linkedTitleStyles} no-underline after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-teal-700/50 focus-visible:after:ring-offset-2 focus-visible:after:ring-offset-[#faf9f6] dark:focus-visible:after:ring-teal-400/50 dark:focus-visible:after:ring-offset-[#121210]`;
-
+function ProjectHeading({ project }: { project: WorkItem }) {
   return (
-    <article className="site-motion-lift group relative rounded-lg border border-stone-200/90 bg-white/65 p-5 hover:border-stone-300 hover:bg-white dark:border-stone-800 dark:bg-stone-900/40 dark:hover:border-stone-700 dark:hover:bg-stone-900/80">
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400">
-        <span>{work.meta}</span>
-        <span className="font-normal normal-case tracking-normal text-stone-400 dark:text-stone-500">
-          {work.tags.join(" · ")}
-        </span>
-      </div>
-      <h3 className="mt-3">
-        {work.external ? (
-          <ExternalLink href={work.url} styles={titleLinkClasses}>
-            {work.title}
-            <ExternalLinkIcon />
-          </ExternalLink>
-        ) : (
-          <Link href={work.url} className={titleLinkClasses}>
-            {work.title}
-          </Link>
-        )}
-      </h3>
-      <p className="mt-2.5 text-base leading-7 text-stone-600 dark:text-stone-400">
-        {work.description}
-      </p>
-      {work.command && <CommandSnippet command={work.command} />}
-    </article>
+    <h2 className={sectionHeadingStyles}>
+      <ExternalLink
+        href={project.url}
+        styles="group inline-flex items-center gap-1.5 font-bold text-teal-800 no-underline underline-offset-4 hover:underline dark:text-teal-400"
+      >
+        {project.title}
+        <ExternalLinkIcon />
+      </ExternalLink>
+    </h2>
   );
 }
 
-function SelectedWork() {
+function ProjectLink({ project }: { project: WorkItem }) {
   return (
-    <section className="mt-16 w-full">
-      <h2 className={sectionHeadingStyles}>Selected work</h2>
-      <p className="mt-3 text-base text-stone-600 dark:text-stone-400">
-        A few things I have helped build across clinical software,
-        documentation, and developer tooling.
-      </p>
-      <div className="mt-6 grid grid-cols-1 gap-4">
-        {workItems.map((work) => (
-          <WorkLink key={work.title} work={work} />
-        ))}
+    <ExternalLink
+      href={project.url}
+      styles={`${proseLinkStyles} whitespace-nowrap`}
+    >
+      {project.title}
+    </ExternalLink>
+  );
+}
+
+function OpenMRS() {
+  return (
+    <section id="openmrs-3" className="mt-10 w-full scroll-mt-24 sm:mt-12">
+      <ProjectHeading project={projects.openmrs} />
+      <div className={proseStyles}>
+        <p>
+          Since 2020, I&apos;ve helped build and maintain the{" "}
+          <ExternalLink
+            href="https://github.com/openmrs/openmrs-esm-patient-chart"
+            styles={proseLinkStyles}
+          >
+            patient chart
+          </ExternalLink>{" "}
+          and the{" "}
+          <ExternalLink
+            href="https://github.com/openmrs/openmrs-esm-core"
+            styles={proseLinkStyles}
+          >
+            frontend framework
+          </ExternalLink>{" "}
+          behind it. Teams can add their own dashboards and clinical workflows
+          without changing the chart&apos;s source code.
+        </p>
+        <p>
+          I also mentor OpenMRS fellows and review code across the O3 frontend.
+        </p>
+        <p>
+          I built the visual editor in{" "}
+          <ProjectLink project={projects.formBuilder} /> so teams can design
+          clinical forms without writing JSON. I also work on the schema editor
+          and the live preview that lets you test a form before publishing it.
+        </p>
+        <p>
+          I started <ProjectLink project={projects.docs} /> in 2023. I write
+          guides for developers building their first frontend module and for
+          teams configuring and deploying OpenMRS in production.
+        </p>
+        <p>
+          My first guide to creating an O3 module pointed you to a template.
+          I&apos;ve since built <ProjectLink project={projects.cli} />, a CLI
+          that generates a working module with your choice of pages, extensions
+          and workspaces.
+        </p>
       </div>
+      <CommandSnippet command={projects.cli.command} />
     </section>
   );
 }
 
-function Latest({ latestNote }: { latestNote: NoteMeta | null }) {
-  const items: LatestItem[] = [
-    ...(latestNote
-      ? [
-          {
-            kind: "Note",
-            title: latestNote.title,
-            href: latestNote.isLong
-              ? `/notes/${latestNote.slug}`
-              : `/notes#${latestNote.slug}`,
-            excerpt: latestNote.summary,
-          },
-        ]
-      : []),
-    ...staticLatestItems,
-  ];
-
+function Ampath() {
   return (
-    <nav aria-label="Latest" className="mt-16 w-full">
-      <h2 className={sectionHeadingStyles}>Around the site</h2>
-      <div className="mt-5 divide-y divide-stone-200 border-y border-stone-200 dark:divide-stone-800 dark:border-stone-800">
-        {items.map((item) => (
-          <Link
-            key={`${item.kind}-${item.title}`}
-            href={item.href}
-            className={`site-motion-lift group grid gap-1.5 py-4 no-underline hover:bg-stone-100/70 dark:hover:bg-stone-900/60 sm:-mx-3 sm:grid-cols-[6rem_1fr] sm:gap-4 sm:rounded-md sm:px-3 ${focusStyles}`}
-          >
-            <span className="text-xs font-medium uppercase tracking-[0.15em] text-stone-400 dark:text-stone-500 sm:pt-1.5">
-              {item.kind}
-            </span>
-            <span>
-              <span className={`inline-flex ${linkedTitleStyles}`}>
-                {item.title}
-                <ArrowRightIcon
-                  className="h-4 w-4 opacity-55 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
-                  aria-hidden="true"
-                />
-              </span>
-              {item.excerpt && (
-                <span className="mt-1 block text-sm leading-6 text-stone-600 dark:text-stone-400">
-                  {item.excerpt}
-                </span>
-              )}
-            </span>
-          </Link>
-        ))}
-      </div>
-    </nav>
+    <section
+      id="ampath-point-of-care"
+      className="mt-10 w-full scroll-mt-24 sm:mt-12"
+    >
+      <ProjectHeading project={projects.ampath} />
+      <p className={proseStyles}>
+        At AMPATH, I helped build the{" "}
+        <ExternalLink
+          href="https://github.com/AMPATH/ngx-openmrs-formentry"
+          styles={proseLinkStyles}
+        >
+          form engine
+        </ExternalLink>
+        , REST API and data pipelines behind our medical record system. By 2022,
+        it served{" "}
+        <ExternalLink
+          href="https://talk.openmrs.org/t/introducing-dennis-kigen-new-frontend-development-fellow-mentor/37806"
+          styles={proseLinkStyles}
+        >
+          over 220,000 patients
+        </ExternalLink>{" "}
+        across western Kenya.
+      </p>
+    </section>
+  );
+}
+
+function Latest({ note }: { note: NoteMeta }) {
+  return (
+    <section className="mt-8 w-full sm:mt-12">
+      <h2 className={sectionHeadingStyles}>Latest note</h2>
+      <Link
+        href={note.isLong ? `/notes/${note.slug}` : `/notes#${note.slug}`}
+        className={`mt-4 inline-flex hover:underline ${linkedTitleStyles} ${focusStyles}`}
+      >
+        {note.title}
+      </Link>
+      <p className="mt-1.5 text-base text-stone-600 dark:text-stone-400">
+        {note.summary}
+      </p>
+    </section>
   );
 }
 
 function Connect() {
   return (
-    <section className="mt-16 w-full">
+    <section className="mt-8 w-full sm:mt-12">
       <h2 className={sectionHeadingStyles}>Connect</h2>
-      <p className="mt-6 max-w-xl text-2xl font-bold leading-snug tracking-tight text-stone-950 dark:text-stone-100 sm:text-3xl">
+      <p className="mt-3 max-w-xl text-2xl font-bold leading-snug tracking-tight text-stone-950 dark:text-stone-100 sm:text-3xl">
         If you&apos;re in Eldoret, let&apos;s go for a walk, coffee, or a casual
         five-a-side.
       </p>
       <p className="mt-5 text-stone-700 dark:text-stone-300">
-        Email is best for frontend systems, health software, docs work, or
-        open-source collaboration:{" "}
-        <ExternalLink href="mailto:kigen.work@gmail.com">
+        You can reach me at{" "}
+        <ExternalLink
+          href="mailto:kigen.work@gmail.com"
+          styles={proseLinkStyles}
+        >
           <span>kigen.work@gmail.com</span>
         </ExternalLink>
         .
